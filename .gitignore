@@ -7,6 +7,11 @@ src/backend/.env.*
 !src/backend/.env.example
 .secret.local
 
+# Kiro internal (skills cache, bukan bagian dari project)
+.agents/
+.kiro/skills/
+skills-lock.json
+
 # Dependency & hasil build
 node_modules/
 dist/
