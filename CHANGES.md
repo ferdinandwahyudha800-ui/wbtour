@@ -1,5 +1,23 @@
 # CHANGES — Fase 0–5 + versi Firebase + versi Tanpa Kartu
 
+## Full Netlify tanpa kartu (15 Desember 2026)
+
+Render ternyata tetap meminta kartu di akun pemilik, jadi paket ini
+menggantikan jalur Firebase Spark + Render: satu situs Netlify Free
+menyajikan frontend statis + prerender dan backend Express sebagai
+Netlify Function (`netlify/functions/api.mjs`, satu domain, database
+tetap MongoDB Atlas). Redirect `/api/*` dan `/sitemap.xml` ke function
+sebelum SPA fallback tidak-force agar shell prerender tetap tersaji.
+Adapter function memakai server HTTP lokal ter-cache (serverless-http
+bentrok dengan body-parser Express 5: body JSON tidak ter-parse);
+multipart upload dan JSON webhook terverifikasi lewat smoke handler.
+Retry GET disesuaikan ke cold start function (deadline 30 detik),
+indikator menjadi "server sedang disiapkan". Konfigurasi Render/
+Firebase dihapus dari paket ini; steering Kiro diperbarui ke alur
+push → Netlify auto-deploy plus aturan hemat kredit 300/bulan.
+Panduan: README-NETLIFY.md.
+
+
 ## Versi Tanpa Kartu (Firebase Spark + Render Free)
 
 Untuk Jones yang tidak punya kartu debit: Blaze tidak bisa, jadi frontend

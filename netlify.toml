@@ -1,0 +1,58 @@
+# wbtour — full Netlify Free (tanpa kartu): frontend statis + backend
+# Express sebagai Netlify Function, satu situs, satu domain.
+# Deploy otomatis setiap push ke branch main (hubungkan repo di dashboard
+# Netlify sekali saja). Secret TIDAK ditulis di file ini: isi di
+# Netlify Dashboard > Site configuration > Environment variables.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Prerender meta mengambil paket/blog dari API situs ini sendiri bila
+  # PRERENDER_API_URL diisi di dashboard (mis. https://situsmu.netlify.app).
+  # Kosong/gagal = fallback src/backend/db.json, build tetap lulus.
+
+[functions]
+  node_bundler = "esbuild"
+  # Backend Express + Mongoose diimpor dari src/backend; dependensinya ada
+  # di package.json root agar ikut ter-bundle esbuild ke function.
+
+# Urutan redirect penting: API & sitemap ke function DULU, SPA fallback
+# TERAKHIR. Fallback tidak force, jadi file statis & shell prerender
+# dist/<route>/index.html tetap tersaji untuk rute aslinya.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/api/sitemap.xml"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Aset ber-hash Vite aman di-cache lama; HTML jangan (agar deploy baru
+# langsung terlihat pengunjung).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Cache-Control = "no-cache"

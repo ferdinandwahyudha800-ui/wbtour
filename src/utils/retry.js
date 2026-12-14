@@ -1,5 +1,5 @@
-// Logika retry untuk backend Render Free yang tidur (spin-down 15 menit,
-// bangun ±1 menit). Murni & bisa di-unit-test tanpa browser.
+// Logika retry untuk cold start Netlify Function (detik, bukan menit).
+// Murni & bisa di-unit-test tanpa browser.
 //
 // Aturan keselamatan:
 // - HANYA GET/HEAD yang di-retry (idempoten). POST/PUT/PATCH/DELETE
@@ -14,9 +14,9 @@
 //   ada di usePackages tetap bekerja.
 
 export const RETRYABLE_STATUSES = [502, 503, 504]
-export const DEFAULT_DEADLINE_MS = 75000
-export const DEFAULT_ATTEMPT_TIMEOUT_MS = 20000
-export const DEFAULT_DELAYS_MS = [2000, 5000, 10000, 20000]
+export const DEFAULT_DEADLINE_MS = 30000
+export const DEFAULT_ATTEMPT_TIMEOUT_MS = 15000
+export const DEFAULT_DELAYS_MS = [1000, 2000, 4000, 8000]
 export const SLOW_NOTICE_MS = 3000
 
 export function isIdempotentMethod(method) {

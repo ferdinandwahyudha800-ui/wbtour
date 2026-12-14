@@ -1,5 +1,5 @@
 <template>
-  <!-- Indikator backend Render Free yang sedang bangun (request >3 dtk).
+  <!-- Indikator cold start Netlify Function (request >3 dtk).
        Kecil di bawah, tidak menutupi halaman; hilang saat request selesai. -->
   <div v-if="serverWaking.active" role="status" aria-live="polite"
     class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[1000] flex items-center gap-2.5 rounded-full bg-slate-900/90 text-white text-[13px] font-medium pl-3.5 pr-4 py-2.5 shadow-xl pointer-events-none">

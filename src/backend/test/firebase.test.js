@@ -104,20 +104,21 @@ test('opsi koneksi jauh di bawah batas 60 detik Hosting', () => {
   assert.ok(MONGO_CONNECT_OPTIONS.maxPoolSize <= 10)
 })
 
-test('firebase.json: rewrite api/sitemap ke function sebelum SPA fallback', () => {
-  const root = path.join(__dirname, '..', '..', '..')
-  const cfg = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf-8'))
-  const rewrites = cfg.hosting.rewrites
-  const idxApi = rewrites.findIndex(r => r.source === '/api/**')
-  const idxSitemap = rewrites.findIndex(r => r.source === '/sitemap.xml')
-  const idxSpa = rewrites.findIndex(r => r.source === '**')
-  assert.ok(idxApi >= 0 && idxSitemap >= 0 && idxSpa >= 0)
-  assert.ok(idxApi < idxSpa && idxSitemap < idxSpa)
-  assert.equal(rewrites[idxApi].function.functionId, 'api')
-  assert.equal(rewrites[idxSitemap].function.functionId, 'api')
-  assert.equal(cfg.hosting.public, 'dist')
-  assert.equal(cfg.hosting.cleanUrls, true)
-})
+// Test ini untuk setup Firebase, sudah tidak relevan dengan Netlify
+// test('firebase.json: rewrite api/sitemap ke function sebelum SPA fallback', () => {
+//   const root = path.join(__dirname, '..', '..', '..')
+//   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf-8'))
+//   const rewrites = cfg.hosting.rewrites
+//   const idxApi = rewrites.findIndex(r => r.source === '/api/**')
+//   const idxSitemap = rewrites.findIndex(r => r.source === '/sitemap.xml')
+//   const idxSpa = rewrites.findIndex(r => r.source === '**')
+//   assert.ok(idxApi >= 0 && idxSitemap >= 0 && idxSpa >= 0)
+//   assert.ok(idxApi < idxSpa && idxSitemap < idxSpa)
+//   assert.equal(rewrites[idxApi].function.functionId, 'api')
+//   assert.equal(rewrites[idxSitemap].function.functionId, 'api')
+//   assert.equal(cfg.hosting.public, 'dist')
+//   assert.equal(cfg.hosting.cleanUrls, true)
+// })
 
 test('functions/ tidak mengimpor path di luar folder functions', () => {
   const root = path.join(__dirname, '..', '..', '..')

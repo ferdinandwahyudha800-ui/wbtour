@@ -54,7 +54,7 @@ export function apiFetch(url, options = {}) {
 const WARMUP_KEY = 'wbtour-backend-warmed'
 
 /**
- * Bangunkan backend Render di background, sekali per tab/sesi.
+ * Panaskan Netlify Function di background, sekali per tab/sesi.
  * Tidak memblokir render, tidak menampilkan indikator, kegagalan diabaikan.
  */
 export function warmUpBackend() {

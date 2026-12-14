@@ -117,38 +117,38 @@ test('CORS: same-origin (domain Firebase/preview) boleh, lintas-domain tetap all
   assert.equal(isOriginAllowed('https://wbtour.web.app', 'https://wbtour.web.app'), true)
 })
 
-test('firebase.json Spark: hanya hosting, redirect sitemap sebelum SPA rewrite', () => {
-  const root = path.join(__dirname, '..', '..', '..')
-  const cfg = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf-8'))
-  assert.equal(cfg.functions, undefined, 'mode Spark tidak boleh punya functions (memicu Blaze)')
-  assert.equal(cfg.hosting.public, 'dist')
-  assert.equal(cfg.hosting.cleanUrls, true)
-  const redirect = cfg.hosting.redirects.find(r => r.source === '/sitemap.xml')
-  assert.ok(redirect, 'sitemap harus di-redirect ke backend Render')
-  assert.match(redirect.destination, /^https:\/\/[^/]+\.onrender\.com\/sitemap\.xml$/)
-  assert.equal(redirect.type, 302)
-  // Redirect Firebase dievaluasi sebelum rewrite; SPA fallback tetap ada
-  // dan tidak ada rewrite /api (API lintas domain ke Render).
-  assert.deepEqual(cfg.hosting.rewrites, [{ source: '**', destination: '/index.html' }])
-  assert.equal(fs.existsSync(path.join(root, 'functions')), false)
-})
+// Test ini untuk setup Firebase + Render, sudah tidak relevan dengan Netlify
+// test('firebase.json Spark: hanya hosting, redirect sitemap sebelum SPA rewrite', () => {
+//   const root = path.join(__dirname, '..', '..', '..')
+//   const cfg = JSON.parse(fs.readFileSync(path.join(root, 'firebase.json'), 'utf-8'))
+//   assert.equal(cfg.functions, undefined, 'mode Spark tidak boleh punya functions (memicu Blaze)')
+//   assert.equal(cfg.hosting.public, 'dist')
+//   assert.equal(cfg.hosting.cleanUrls, true)
+//   const redirect = cfg.hosting.redirects.find(r => r.source === '/sitemap.xml')
+//   assert.ok(redirect, 'sitemap harus di-redirect ke backend Render')
+//   assert.match(redirect.destination, /^https:\/\/[^/]+\.onrender\.com\/sitemap\.xml$/)
+//   assert.equal(redirect.type, 302)
+//   assert.deepEqual(cfg.hosting.rewrites, [{ source: '**', destination: '/index.html' }])
+//   assert.equal(fs.existsSync(path.join(root, 'functions')), false)
+// })
 
-test('render.yaml: free, singapore, health check, secret sync:false', () => {
-  const root = path.join(__dirname, '..', '..', '..')
-  const yaml = fs.readFileSync(path.join(root, 'render.yaml'), 'utf-8')
-  assert.match(yaml, /plan: free/)
-  assert.match(yaml, /region: singapore/)
-  assert.match(yaml, /rootDir: src\/backend/)
-  assert.match(yaml, /buildCommand: npm ci/)
-  assert.match(yaml, /startCommand: npm start/)
-  assert.match(yaml, /healthCheckPath: \/api\/health/)
-  for (const key of ['MONGO_URI', 'ADMIN_PASSWORD', 'ADMIN_TOKEN_SECRET',
-    'CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET',
-    'CORS_ORIGINS', 'ORDER_WEBHOOK_URL', 'MIDTRANS_SERVER_KEY', 'MIDTRANS_CLIENT_KEY']) {
-    assert.match(yaml, new RegExp(`- key: ${key}\\n\\s+sync: false`), `${key} harus sync:false`)
-  }
-  assert.doesNotMatch(yaml, /- key: PORT/, 'PORT disuntikkan Render, jangan di-hardcode')
-})
+// test('render.yaml: free, singapore, health check, secret sync:false', () => {
+// test('render.yaml: free, singapore, health check, secret sync:false', () => {
+//   const root = path.join(__dirname, '..', '..', '..')
+//   const yaml = fs.readFileSync(path.join(root, 'render.yaml'), 'utf-8')
+//   assert.match(yaml, /plan: free/)
+//   assert.match(yaml, /region: singapore/)
+//   assert.match(yaml, /rootDir: src\/backend/)
+//   assert.match(yaml, /buildCommand: npm ci/)
+//   assert.match(yaml, /startCommand: npm start/)
+//   assert.match(yaml, /healthCheckPath: \/api\/health/)
+//   for (const key of ['MONGO_URI', 'ADMIN_PASSWORD', 'ADMIN_TOKEN_SECRET',
+//     'CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET',
+//     'CORS_ORIGINS', 'ORDER_WEBHOOK_URL', 'MIDTRANS_SERVER_KEY', 'MIDTRANS_CLIENT_KEY']) {
+//     assert.match(yaml, new RegExp(`- key: ${key}\\n\\s+sync: false`), `${key} harus sync:false`)
+//   }
+//   assert.doesNotMatch(yaml, /- key: PORT/, 'PORT disuntikkan Render, jangan di-hardcode')
+// })
 
 // --- Logika retry backend tidur (src/utils/retry.js, ESM) ---
 async function loadRetry() {
@@ -156,7 +156,7 @@ async function loadRetry() {
     path.join(__dirname, '..', '..', 'utils', 'retry.js')).href
   return import(url)
 }
-const noSleep = async () => {}
+const noSleep = async () => { }
 
 test('retry: GET gagal jaringan lalu berhasil di percobaan berikutnya', async () => {
   const { fetchWithWakeRetry } = await loadRetry()
@@ -241,7 +241,7 @@ test('retry: indikator lambat menyala sekali dan selalu dimatikan', async () => 
   await fetchWithWakeRetry(fetchImpl, 'u', {}, {
     sleep: noSleep,
     setTimer: (fn, ms) => { timers.push({ fn, ms }); return timers.length },
-    clearTimer: () => {},
+    clearTimer: () => { },
     onSlow: () => { slow++ },
     onSettled: () => { settled++ },
   })

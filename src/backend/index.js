@@ -2,10 +2,9 @@
 // Backend Wahyu Bandung Tour — Express + Mongoose.
 // Semua secret HANYA dari environment variable. Tidak ada fallback hardcoded.
 //
-// Mode TANPA KARTU (paket ini): server biasa di Render Free,
-// `node index.js` -> app.listen(0.0.0.0:$PORT). Frontend-nya di Firebase
-// Hosting Spark. Versi Cloud Functions/Blaze ada di paket wbtour-firebase
-// terpisah; { app } tetap diekspor agar mode itu tidak perlu menulis ulang.
+// Full Netlify (paket ini): { app } diekspor dan dibungkus Netlify
+// Function di netlify/functions/api.mjs (tanpa listen). Mode server biasa
+// tetap jalan untuk lokal: `node index.js` -> app.listen(0.0.0.0:$PORT).
 // Koneksi MongoDB lazy (lihat lib/db.js): tidak connect saat modul dimuat,
 // connect saat request pertama, lalu di-cache antar-request/invocation.
 const express = require('express')
@@ -69,12 +68,12 @@ if (CLOUDINARY_READY) {
   })
 }
 
-// Di belakang proxy Render IP klien ada
+// Di belakang proxy Netlify IP klien ada
 // di X-Forwarded-For; tanpa ini req.ip = IP proxy dan rate-limit login/
 // order jadi satu ember untuk semua orang. Catatan jujur: header ini bisa
 // dipalsukan bila backend diakses langsung,
 // jadi rate-limit in-memory ini rem kasar, bukan keamanan utama (lihat
-// README-TANPA-KARTU.md). Keamanan utama tetap password + token + CORS.
+// README-NETLIFY.md). Keamanan utama tetap password + token + CORS.
 app.set('trust proxy', true)
 app.disable('x-powered-by')
 
@@ -1428,8 +1427,8 @@ async function seedIfEmpty() {
 // ---------- start / ekspor ----------
 // Mode server biasa: listen + panaskan koneksi DB di latar (endpoint DB
 // membalas 503 rapi selama MongoDB belum terhubung, seperti Fase 5).
-// Mode Cloud Functions: file ini hanya diimpor; functions/index.js yang
-// membungkus app dengan onRequest. Tidak ada listen, tidak ada connect
+// Mode Netlify Function: file ini hanya diimpor; netlify/functions/api.mjs
+// yang membungkus app. Tidak ada listen, tidak ada connect
 // saat impor — koneksi dibuat lazy oleh middleware di atas.
 if (IS_MAIN) {
   app.listen(PORT, '0.0.0.0', () => {

@@ -9,7 +9,7 @@ import { warmUpBackend } from './utils/api.js'
 // GA4 mati secara default: hanya jalan bila VITE_GA_MEASUREMENT_ID terisi.
 initAnalytics()
 
-// Backend Render Free tidur setelah 15 menit: bangunkan di background
+// Cold start Netlify Function: panaskan di background
 // sekali per tab selagi pengunjung membaca halaman (tidak memblokir).
 warmUpBackend()
 

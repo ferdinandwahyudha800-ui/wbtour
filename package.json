@@ -10,12 +10,15 @@
     "dev:backend": "node src/backend/index.js",
     "dev:all": "concurrently \"npm run dev\" \"npm run dev:backend\"",
     "test:backend": "node --test \"src/backend/test/*.test.js\"",
-    "test": "node --test \"src/backend/test/*.test.js\"",
-    "deploy:firebase": "npm run build && firebase deploy --only hosting"
+    "test": "node --test \"src/backend/test/*.test.js\""
   },
   "dependencies": {
+    "cloudinary": "^2.11.0",
+    "express": "^5.3.0",
     "jspdf": "^2.5.2",
     "jspdf-autotable": "^3.8.4",
+    "mongoose": "^7.8.17",
+    "multer": "^2.5.0",
     "pinia": "^2.1.7",
     "vue": "^3.4.0",
     "vue-router": "^4.3.0"

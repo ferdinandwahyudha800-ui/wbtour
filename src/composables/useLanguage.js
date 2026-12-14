@@ -70,7 +70,7 @@ const translations = {
     },
     common: {
       loading: 'Memuat…', tryAgain: 'Coba lagi', back: 'Kembali',
-      serverWaking: 'Server sedang bangun, mohon tunggu sebentar…',
+      serverWaking: 'Server sedang disiapkan, mohon tunggu sebentar…',
       perPerson: '/orang', perPax: '/pax',
       daysNights: '{days}H {nights}M',
       daysNightsLong: '{days} hari {nights} malam',
@@ -370,7 +370,7 @@ const translations = {
     },
     common: {
       loading: 'Loading…', tryAgain: 'Try again', back: 'Back',
-      serverWaking: 'The server is waking up, please wait a moment…',
+      serverWaking: 'The server is warming up, please wait a moment…',
       perPerson: '/person', perPax: '/pax',
       daysNights: '{days}D {nights}N',
       daysNightsLong: '{days} days {nights} nights',

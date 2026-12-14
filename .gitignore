@@ -16,12 +16,11 @@ skills-lock.json
 node_modules/
 dist/
 
-# Firebase lokal
-.firebase/
-firebase-debug.log
-firebase-debug.*.log
-firestore-debug.log
-ui-debug.log
+# Netlify lokal
+.netlify/
+
+# Archive & backup
+*.zip
 
 # Upload lokal & file sistem
 src/backend/uploads/
