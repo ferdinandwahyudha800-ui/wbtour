@@ -35,7 +35,15 @@
   .field-label {
     @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-500 dark:text-slate-400;
   }
+  /* Label glass untuk hero (teks putih kontras dengan background blur) */
+  .field-label-glass {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-white/90;
+  }
   .field-input {
     @apply min-h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink-900 outline-none transition focus:border-brand-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white;
+  }
+  /* Input glass morphism untuk hero */
+  .field-input-glass {
+    @apply min-h-[44px] w-full rounded-xl border border-white/30 bg-white/20 px-3 py-2.5 text-sm text-white placeholder:text-white/60 outline-none backdrop-blur-sm transition focus:border-white/50 focus:bg-white/30 dark:border-white/20 dark:bg-white/10;
   }
 }

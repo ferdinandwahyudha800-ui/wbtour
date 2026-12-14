@@ -23,25 +23,25 @@
           {{ t('home.heroSubtitle') }}
         </p>
 
-        <!-- Search terstruktur: destinasi + tanggal + peserta -->
+        <!-- Search terstruktur: destinasi + tanggal + peserta - Glassmorphism -->
         <form
-          class="mx-auto grid w-full max-w-3xl gap-3 rounded-2xl bg-white p-3 text-left shadow-2xl dark:bg-slate-800 sm:grid-cols-[1fr_1fr_120px_auto]"
+          class="mx-auto grid w-full max-w-3xl gap-3 rounded-2xl border border-white/20 bg-white/10 p-3 text-left shadow-2xl backdrop-blur-md dark:border-white/10 dark:bg-slate-900/30 sm:grid-cols-[1fr_1fr_120px_auto]"
           @submit.prevent="goSearch"
         >
           <div>
-            <label for="hero-city" class="field-label">{{ t('home.destination') }}</label>
-            <select id="hero-city" v-model="search.city" class="field-input">
+            <label for="hero-city" class="field-label-glass">{{ t('home.destination') }}</label>
+            <select id="hero-city" v-model="search.city" class="field-input-glass">
               <option value="">{{ t('home.allDestinations') }}</option>
               <option v-for="d in DESTINATIONS" :key="d.city" :value="d.city">{{ d.city }}</option>
             </select>
           </div>
           <div>
-            <label for="hero-date" class="field-label">{{ t('home.departureDate') }}</label>
-            <input id="hero-date" v-model="search.date" type="date" :min="today" class="field-input" />
+            <label for="hero-date" class="field-label-glass">{{ t('home.departureDate') }}</label>
+            <input id="hero-date" v-model="search.date" type="date" :min="today" class="field-input-glass" />
           </div>
           <div>
-            <label for="hero-pax" class="field-label">{{ t('home.participants') }}</label>
-            <input id="hero-pax" v-model.number="search.pax" type="number" min="1" max="100" class="field-input" />
+            <label for="hero-pax" class="field-label-glass">{{ t('home.participants') }}</label>
+            <input id="hero-pax" v-model.number="search.pax" type="number" min="1" max="100" class="field-input-glass" />
           </div>
           <button type="submit" class="btn btn-primary self-end px-6">{{ t('home.searchPackages') }}</button>
         </form>
