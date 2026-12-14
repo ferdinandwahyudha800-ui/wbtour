@@ -1,0 +1,41 @@
+name: Backup database
+
+# PERINGATAN KEAMANAN: artifact backup berisi DATA PELANGGAN (nama, nomor
+# WhatsApp, pesanan) dan hash password admin. Siapa pun yang punya akses
+# baca ke repo/Actions dapat mengunduhnya. Batasi akses repo, pertimbangkan
+# menyimpan backup terenkripsi di storage privat, dan hapus artifact lama.
+# Secret yang dibutuhkan: MONGODB_URI (Settings > Secrets and variables >
+# Actions). Jangan pernah menulis connection string langsung di file ini.
+
+on:
+  schedule:
+    # Mingguan: Minggu 19:00 UTC = Senin 02:00 WIB.
+    - cron: '0 19 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: src/backend/package-lock.json
+      - name: Install backend dependencies
+        run: npm ci --prefix src/backend
+      - name: Export database to JSON
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+        run: node src/backend/scripts/backup.js backups
+      - name: Upload backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wbtour-backup
+          path: backups/*.json
+          retention-days: 30
+          if-no-files-found: error

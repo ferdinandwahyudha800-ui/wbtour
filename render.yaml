@@ -1,0 +1,44 @@
+# Blueprint backend wbtour di Render Free (tanpa kartu).
+# Cara pakai: Render Dashboard -> New -> Blueprint -> pilih repo ini.
+# Secret TIDAK ditulis di file ini: sync:false berarti Render akan
+# memintanya di dashboard saat Blueprint dibuat. Jangan commit nilai asli.
+services:
+  - type: web
+    name: wbtour-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: src/backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # PORT jangan diatur: Render menyuntikkannya, backend listen 0.0.0.0:$PORT.
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_TOKEN_SECRET
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      # Isi setelah frontend ter-deploy, contoh:
+      # https://PROJECT-ID-KAMU.web.app,https://PROJECT-ID-KAMU.firebaseapp.com,https://wahyubandungtour.com,https://www.wahyubandungtour.com
+      - key: CORS_ORIGINS
+        sync: false
+      # Opsional: kosongkan bila belum dipakai.
+      - key: ORDER_WEBHOOK_URL
+        sync: false
+      - key: MIDTRANS_SERVER_KEY
+        sync: false
+      - key: MIDTRANS_CLIENT_KEY
+        sync: false
+      - key: MIDTRANS_IS_PRODUCTION
+        value: "false"

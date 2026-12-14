@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /cart
+Disallow: /booking
+
+# Sitemap dinamis disajikan backend Render; Firebase Hosting me-redirect
+# /sitemap.xml ke sana (lihat firebase.json). Baris di bawah menunjuk
+# domain utama agar tetap benar setelah custom domain aktif.
+Sitemap: https://wahyubandungtour.com/sitemap.xml

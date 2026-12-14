@@ -1,0 +1,58 @@
+name: Deploy Firebase Hosting
+
+# Deploy frontend otomatis setiap push ke main.
+# Setup sekali (lihat README-KIRO-AUTO-DEPLOY.md):
+# - Secret repo: FIREBASE_SERVICE_ACCOUNT (JSON service account Hosting)
+# - Variables repo: FIREBASE_PROJECT_ID, VITE_API_URL, PRERENDER_API_URL,
+#   VITE_WA_NUMBER (opsional: VITE_GA_MEASUREMENT_ID, VITE_MIDTRANS_CLIENT_KEY)
+# Backend Render men-deploy sendiri dari push yang sama (render.yaml).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+
+jobs:
+  test-build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            src/backend/package-lock.json
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Install backend dependencies
+        run: npm ci --prefix src/backend
+      - name: Unit test
+        run: npm test
+      - name: Build frontend (+ prerender meta)
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          PRERENDER_API_URL: ${{ vars.PRERENDER_API_URL }}
+          VITE_WA_NUMBER: ${{ vars.VITE_WA_NUMBER }}
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
+          VITE_MIDTRANS_CLIENT_KEY: ${{ vars.VITE_MIDTRANS_CLIENT_KEY }}
+        run: npm run build
+      - name: Lewati deploy bila belum setup
+        if: vars.FIREBASE_PROJECT_ID == ''
+        run: echo "::notice::FIREBASE_PROJECT_ID belum diisi di GitHub Variables, deploy Hosting dilewati. Lihat README-KIRO-AUTO-DEPLOY.md."
+      - name: Deploy ke Firebase Hosting (live)
+        if: vars.FIREBASE_PROJECT_ID != ''
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}

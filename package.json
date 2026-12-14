@@ -1,0 +1,31 @@
+{
+  "name": "wbtour",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/prerender-meta.mjs",
+    "preview": "vite preview",
+    "dev:backend": "node src/backend/index.js",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:backend\"",
+    "test:backend": "node --test \"src/backend/test/*.test.js\"",
+    "test": "node --test \"src/backend/test/*.test.js\"",
+    "deploy:firebase": "npm run build && firebase deploy --only hosting"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.2",
+    "jspdf-autotable": "^3.8.4",
+    "pinia": "^2.1.7",
+    "vue": "^3.4.0",
+    "vue-router": "^4.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.4",
+    "autoprefixer": "^10.4.22",
+    "concurrently": "^9.2.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.2.0"
+  }
+}

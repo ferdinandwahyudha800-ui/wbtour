@@ -1,0 +1,25 @@
+# Secret — jangan pernah commit / zip file env asli
+.env
+.env.*
+!.env.example
+src/backend/.env
+src/backend/.env.*
+!src/backend/.env.example
+.secret.local
+
+# Dependency & hasil build
+node_modules/
+dist/
+
+# Firebase lokal
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# Upload lokal & file sistem
+src/backend/uploads/
+uploads/
+.DS_Store
+*.log

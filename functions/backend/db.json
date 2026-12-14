@@ -1,0 +1,824 @@
+{
+  "packages": [
+    {
+      "id": 1,
+      "slug": "bali-3d2n-budget",
+      "title": "Bali 3D2N Budget",
+      "city": "Bali",
+      "days": 3,
+      "nights": 2,
+      "price": 1850000,
+      "thumbnail": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Tanah Lot",
+        "Tegalalang",
+        "Pantai Pandawa"
+      ],
+      "includes": [
+        "Hotel 2 malam",
+        "Sarapan",
+        "Mobil + driver",
+        "BBM",
+        "Tiket objek wisata"
+      ],
+      "excludes": [
+        "Tiket pesawat",
+        "Pengeluaran pribadi",
+        "Makan di luar itinerary"
+      ],
+      "itinerary": [
+        [
+          "Penjemputan di Bandara",
+          "Mengunjungi Tanah Lot",
+          "Check-in hotel & istirahat"
+        ],
+        [
+          "Sarapan hotel",
+          "Mengunjungi Tegalalang Rice Terrace",
+          "Kopi Luwak tour",
+          "Kuta sunset"
+        ],
+        [
+          "Pantai Pandawa",
+          "Belanja oleh-oleh",
+          "Transfer ke bandara"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 2050000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 1850000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 1650000
+        }
+      ],
+      "featured": false,
+      "sortOrder": 0,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Bandara Internasional Ngurah Rai"
+    },
+    {
+      "id": 2,
+      "slug": "labuan-bajo-4d3n",
+      "title": "Labuan Bajo 4D3N Open Trip",
+      "city": "Labuan Bajo",
+      "days": 4,
+      "nights": 3,
+      "price": 3950000,
+      "thumbnail": "/uploads/1778946559499-623082.jpg",
+      "thumbnailLarge": "/uploads/1778946559499-623082.jpg",
+      "highlights": [
+        "Pulau Padar",
+        "Pulau Komodo",
+        "Pink Beach"
+      ],
+      "includes": [
+        "Live on board",
+        "Makan 3x sehari",
+        "Guide",
+        "Dokumentasi"
+      ],
+      "excludes": [
+        "Tiket pesawat",
+        "Tip guide",
+        "Pengeluaran pribadi"
+      ],
+      "itinerary": [
+        [
+          "Check-in kapal",
+          "Snorkeling",
+          "Sunset di Pulau Kanawa"
+        ],
+        [
+          "Hiking Pulau Padar",
+          "Pulau Komodo",
+          "Pink Beach"
+        ],
+        [
+          "Manta Point",
+          "Taka Makassar",
+          "Snorkeling spot rahasia"
+        ],
+        [
+          "Checkout kapal",
+          "Belanja oleh-oleh",
+          "Transfer bandara"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "Open Trip",
+          "price": 3950000
+        },
+        {
+          "name": "Private Trip (min 4 pax)",
+          "price": 4750000
+        }
+      ],
+      "featured": true,
+      "sortOrder": 3,
+      "active": true,
+      "type": "open",
+      "gallery": [],
+      "meetingPoint": "Bandara Komodo Labuan Bajo"
+    },
+    {
+      "id": 3,
+      "slug": "yogyakarta-2d1n",
+      "title": "Yogyakarta 2D1N Hemat",
+      "city": "Yogyakarta",
+      "days": 2,
+      "nights": 1,
+      "price": 950000,
+      "thumbnail": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Candi Prambanan",
+        "Malioboro",
+        "HeHa Sky View"
+      ],
+      "includes": [
+        "Hotel 1 malam",
+        "Transport lokal",
+        "Tiket wisata"
+      ],
+      "excludes": [
+        "Makan siang & malam",
+        "Pengeluaran pribadi"
+      ],
+      "itinerary": [
+        [
+          "Candi Prambanan",
+          "Malioboro",
+          "Check-in hotel"
+        ],
+        [
+          "HeHa Sky View",
+          "Belanja oleh-oleh",
+          "Transfer pulang"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 1100000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 950000
+        }
+      ],
+      "featured": false,
+      "sortOrder": 0,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Tugu Yogyakarta"
+    },
+    {
+      "id": 4,
+      "slug": "yogyakarta-3d2n-premium",
+      "title": "Yogyakarta 3D2N Premium",
+      "city": "Yogyakarta",
+      "days": 3,
+      "nights": 2,
+      "price": 1750000,
+      "thumbnail": "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Borobudur Sunrise",
+        "Kraton Yogyakarta",
+        "Pantai Parangtritis",
+        "Sate Klathak"
+      ],
+      "includes": [
+        "Hotel bintang 3 (2 malam)",
+        "Sarapan",
+        "Mobil + driver",
+        "Tiket wisata",
+        "Guide lokal"
+      ],
+      "excludes": [
+        "Tiket kereta/pesawat",
+        "Makan siang & malam",
+        "Pengeluaran pribadi"
+      ],
+      "itinerary": [
+        [
+          "Tiba di Yogyakarta",
+          "Kraton Yogyakarta",
+          "Malioboro & kuliner malam",
+          "Check-in hotel"
+        ],
+        [
+          "Borobudur Sunrise (berangkat subuh)",
+          "Candi Mendut",
+          "Sate Klathak makan siang",
+          "Pantai Parangtritis sore"
+        ],
+        [
+          "Sarapan hotel",
+          "HeHa Sky View",
+          "Belanja bakpia & oleh-oleh",
+          "Transfer ke stasiun/bandara"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 2050000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 1750000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 1550000
+        }
+      ],
+      "featured": false,
+      "sortOrder": 0,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Tugu Yogyakarta"
+    },
+    {
+      "id": 5,
+      "slug": "bandung-1d-city-tour",
+      "title": "Bandung 1D City Tour",
+      "city": "Bandung",
+      "days": 1,
+      "nights": 0,
+      "price": 350000,
+      "thumbnail": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Kawah Putih",
+        "Floating Market",
+        "Factory Outlet",
+        "Kuliner Bandung"
+      ],
+      "includes": [
+        "Mobil + driver",
+        "BBM",
+        "Tiket wisata",
+        "Air mineral"
+      ],
+      "excludes": [
+        "Makan",
+        "Pengeluaran pribadi",
+        "Belanja factory outlet"
+      ],
+      "itinerary": [
+        [
+          "Jemput dari titik kumpul Bandung",
+          "Kawah Putih Ciwidey",
+          "Floating Market Lembang",
+          "Factory Outlet Dago",
+          "Kuliner malam Bandung",
+          "Antar ke titik kumpul"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 450000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 350000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 280000
+        }
+      ],
+      "featured": false,
+      "sortOrder": 0,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Bandung"
+    },
+    {
+      "id": 6,
+      "slug": "bandung-2d1n-lembang",
+      "title": "Bandung 2D1N Lembang & Ciwidey",
+      "city": "Bandung",
+      "days": 2,
+      "nights": 1,
+      "price": 850000,
+      "thumbnail": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Tangkuban Perahu",
+        "Farmhouse Lembang",
+        "Kawah Putih",
+        "Situ Patenggang"
+      ],
+      "includes": [
+        "Villa/hotel 1 malam",
+        "Sarapan",
+        "Mobil + driver",
+        "Tiket wisata"
+      ],
+      "excludes": [
+        "Makan siang & malam",
+        "Pengeluaran pribadi"
+      ],
+      "itinerary": [
+        [
+          "Tiba di Bandung",
+          "Tangkuban Perahu",
+          "Farmhouse Lembang",
+          "Check-in villa/hotel",
+          "Makan malam kuliner Bandung"
+        ],
+        [
+          "Sarapan",
+          "Kawah Putih Ciwidey",
+          "Situ Patenggang",
+          "Belanja oleh-oleh",
+          "Transfer pulang"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 1050000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 850000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 720000
+        }
+      ],
+      "featured": true,
+      "sortOrder": 1,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Bandung"
+    },
+    {
+      "id": 7,
+      "slug": "bandung-3d2n-full-package",
+      "title": "Bandung 3D2N Full Package",
+      "city": "Bandung",
+      "days": 3,
+      "nights": 2,
+      "price": 1350000,
+      "thumbnail": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Tangkuban Perahu",
+        "Kawah Putih",
+        "Dusun Bambu",
+        "Trans Studio",
+        "Factory Outlet"
+      ],
+      "includes": [
+        "Hotel bintang 3 (2 malam)",
+        "Sarapan",
+        "Mobil + driver",
+        "Tiket wisata",
+        "Guide lokal"
+      ],
+      "excludes": [
+        "Tiket kereta/pesawat",
+        "Makan siang & malam",
+        "Pengeluaran pribadi"
+      ],
+      "itinerary": [
+        [
+          "Tiba di Bandung",
+          "Tangkuban Perahu",
+          "Farmhouse Lembang",
+          "Check-in hotel",
+          "Kuliner malam Braga"
+        ],
+        [
+          "Sarapan hotel",
+          "Kawah Putih Ciwidey",
+          "Situ Patenggang",
+          "Dusun Bambu",
+          "Makan malam"
+        ],
+        [
+          "Sarapan hotel",
+          "Trans Studio Bandung",
+          "Factory Outlet Dago",
+          "Belanja oleh-oleh",
+          "Transfer ke stasiun/bandara"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 1650000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 1350000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 1150000
+        }
+      ],
+      "featured": false,
+      "sortOrder": 0,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Bandung"
+    },
+    {
+      "id": 8,
+      "slug": "malang-2d1n-bromo",
+      "title": "Malang 2D1N + Bromo Sunrise",
+      "city": "Malang",
+      "days": 2,
+      "nights": 1,
+      "price": 1250000,
+      "thumbnail": "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Bromo Sunrise",
+        "Kawah Bromo",
+        "Bukit Teletubbies",
+        "Pasir Berbisik"
+      ],
+      "includes": [
+        "Penginapan di Cemoro Lawang",
+        "Jeep 4WD Bromo",
+        "Guide",
+        "Tiket masuk TNBTS"
+      ],
+      "excludes": [
+        "Tiket kereta/pesawat ke Malang",
+        "Makan",
+        "Pengeluaran pribadi"
+      ],
+      "itinerary": [
+        [
+          "Tiba di Malang",
+          "Transfer ke Cemoro Lawang",
+          "Check-in penginapan",
+          "Istirahat (persiapan subuh)"
+        ],
+        [
+          "Subuh 03.00 - Jeep ke Penanjakan",
+          "Sunrise Bromo",
+          "Kawah Bromo",
+          "Bukit Teletubbies & Pasir Berbisik",
+          "Kembali ke Malang",
+          "Kuliner Malang (bakso, rawon)",
+          "Transfer ke stasiun/bandara"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 1550000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 1250000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 1050000
+        }
+      ],
+      "featured": true,
+      "sortOrder": 2,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Malang Kota Baru"
+    },
+    {
+      "id": 9,
+      "slug": "malang-3d2n-city-bromo",
+      "title": "Malang 3D2N City Tour + Bromo",
+      "city": "Malang",
+      "days": 3,
+      "nights": 2,
+      "price": 1850000,
+      "thumbnail": "https://images.unsplash.com/photo-1570789210967-2cac24afeb00?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1570789210967-2cac24afeb00?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Coban Rondo",
+        "Batu Night Spectacular",
+        "Bromo Sunrise",
+        "Jatim Park"
+      ],
+      "includes": [
+        "Hotel 2 malam",
+        "Sarapan",
+        "Mobil + driver",
+        "Jeep Bromo",
+        "Tiket wisata"
+      ],
+      "excludes": [
+        "Tiket kereta/pesawat",
+        "Makan siang & malam",
+        "Pengeluaran pribadi"
+      ],
+      "itinerary": [
+        [
+          "Tiba di Malang",
+          "Coban Rondo",
+          "Batu Night Spectacular",
+          "Check-in hotel Batu"
+        ],
+        [
+          "Sarapan",
+          "Jatim Park 2 / Museum Angkut",
+          "Kuliner Malang sore",
+          "Transfer ke Cemoro Lawang",
+          "Check-in penginapan Bromo"
+        ],
+        [
+          "Subuh - Sunrise Bromo",
+          "Kawah & Bukit Teletubbies",
+          "Kembali ke Malang",
+          "Belanja oleh-oleh (apel, keripik)",
+          "Transfer ke stasiun/bandara"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 2250000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 1850000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 1550000
+        }
+      ],
+      "featured": false,
+      "sortOrder": 0,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Malang Kota Baru"
+    },
+    {
+      "id": 10,
+      "slug": "malang-1d-city-tour",
+      "title": "Malang 1D City Tour",
+      "city": "Malang",
+      "days": 1,
+      "nights": 0,
+      "price": 300000,
+      "thumbnail": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Alun-alun Malang",
+        "Kampung Warna-warni",
+        "Jodipan",
+        "Kuliner Rawon & Bakso"
+      ],
+      "includes": [
+        "Mobil + driver",
+        "BBM",
+        "Guide lokal"
+      ],
+      "excludes": [
+        "Tiket masuk wisata",
+        "Makan",
+        "Pengeluaran pribadi"
+      ],
+      "itinerary": [
+        [
+          "Jemput dari titik kumpul Malang",
+          "Kampung Warna-warni Jodipan",
+          "Alun-alun Malang & Gereja Ijen",
+          "Makan siang rawon/bakso legendaris",
+          "Coban Rondo atau Selecta",
+          "Belanja apel & oleh-oleh",
+          "Antar ke titik kumpul"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 400000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 300000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 250000
+        }
+      ],
+      "featured": false,
+      "sortOrder": 0,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Malang Kota Baru"
+    },
+    {
+      "id": 11,
+      "slug": "jakarta-bandung-4d3n",
+      "title": "Itinerary 4D3N Jakarta - Bandung",
+      "city": "Jakarta - Bandung",
+      "days": 4,
+      "nights": 3,
+      "price": 3500000,
+      "thumbnail": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1600&auto=format&fit=crop",
+      "thumbnailLarge": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=2000&auto=format&fit=crop",
+      "highlights": [
+        "Perjalanan Speed Train Jakarta-Bandung",
+        "Kawah Putih Ciwidey",
+        "Floating Market Lembang",
+        "Great Asia Afrika",
+        "The Lodge Maribaya",
+        "Monas & Kota Tua Jakarta"
+      ],
+      "includes": [
+        "Hotel 3 malam (2 malam Bandung + 1 malam Jakarta)",
+        "Sarapan",
+        "Mobil + driver",
+        "Tiket Speed Train Jakarta-Bandung",
+        "Tiket wisata",
+        "Makan di restoran pilihan"
+      ],
+      "excludes": [
+        "Tiket pesawat menuju Jakarta",
+        "Pengeluaran pribadi",
+        "Belanja factory outlet & souvenirmau istimewa"
+      ],
+      "itinerary": [
+        [
+          "Jumpa di hotel Jakarta",
+          "Menuju Bandung by Speed Train",
+          "Lunch di R&R (Simpang Raya, masakan Padang)",
+          "Around Bandar Bandung",
+          "Jln Braga / Jln Asia Afrika",
+          "Kain lace Alamoda",
+          "Rumah kain sulam",
+          "Dinner",
+          "Check in hotel"
+        ],
+        [
+          "Breakfast di hotel",
+          "Menuju kawasan Ciwidey",
+          "Kawah Putih",
+          "Lunch di local resto",
+          "Jembatan Rengganis",
+          "Keranjang Sultan",
+          "Glamping Lakeside",
+          "Strawberry petik sendiri",
+          "Jln Cibaduyut (kawasan barang kulit)",
+          "Jln Riau (kawasan factory outlet)",
+          "Dinner",
+          "Kembali ke hotel"
+        ],
+        [
+          "Breakfast di hotel",
+          "Check out hotel",
+          "Shopping di Pasar Baru",
+          "Menuju kawasan Lembang",
+          "Great Asia Afrika",
+          "Lunch",
+          "The Lodge Maribaya",
+          "Floating Market",
+          "Menuju Jakarta",
+          "Dinner (Salero Jumbo, masakan Padang)",
+          "Check in hotel"
+        ],
+        [
+          "Breakfast di hotel",
+          "Check out hotel",
+          "Menuju Monas",
+          "Kota Tua",
+          "Shopping di Mangga Dua",
+          "Lunch",
+          "Menuju airport untuk berpulang"
+        ]
+      ],
+      "priceOptions": [
+        {
+          "name": "2–3 Pax",
+          "price": 4200000
+        },
+        {
+          "name": "4–6 Pax",
+          "price": 3500000
+        },
+        {
+          "name": "7–10 Pax",
+          "price": 3000000
+        }
+      ],
+      "featured": false,
+      "sortOrder": 0,
+      "active": true,
+      "type": "private",
+      "gallery": [],
+      "meetingPoint": "Stasiun Gambir Jakarta"
+    }
+  ],
+  "orders": [],
+  "orderIdCounter": 3,
+  "blogs": [
+    {
+      "id": 1,
+      "slug": "tips-liburan-hemat-ke-bali",
+      "title": "5 Tips Liburan Hemat ke Bali yang Wajib Kamu Tahu",
+      "excerpt": "Bali selalu jadi destinasi impian, tapi biaya bisa jadi kendala. Berikut tips jitu agar liburanmu ke Bali tetap berkesan tanpa menguras kantong.",
+      "content": "Bali adalah surga wisata yang tidak pernah kehilangan pesonanya. Namun, banyak orang mengira liburan ke Bali pasti mahal. Padahal dengan perencanaan yang tepat, kamu bisa menikmati keindahan Bali dengan budget yang terjangkau.\n\n## 1. Pilih Waktu yang Tepat\n\nHindari musim liburan seperti Juli-Agustus dan Desember-Januari. Harga tiket pesawat dan hotel bisa naik 2-3 kali lipat di periode tersebut. Coba kunjungi Bali di bulan Maret-Mei atau September-Oktober untuk mendapatkan harga terbaik.\n\n## 2. Gunakan Paket Wisata\n\nMemilih paket wisata all-inclusive jauh lebih hemat dibanding mengatur perjalanan sendiri. Dengan paket, kamu sudah mendapatkan akomodasi, transportasi, dan tiket masuk objek wisata dalam satu harga.\n\n## 3. Makan di Warung Lokal\n\nJangan tergoda restoran mewah di pinggir pantai. Warung lokal menawarkan makanan yang sama lezatnya dengan harga yang jauh lebih terjangkau. Nasi campur Bali di warung lokal bisa kamu nikmati dengan harga Rp 15.000-25.000.\n\n## 4. Sewa Motor\n\nDaripada naik taksi atau ojek online terus-menerus, sewa motor harian jauh lebih ekonomis. Dengan Rp 70.000-100.000 per hari, kamu bisa keliling Bali dengan bebas.\n\n## 5. Beli Oleh-oleh di Pasar Tradisional\n\nHindari toko oleh-oleh di kawasan wisata yang harganya sudah dinaikkan. Kunjungi Pasar Kumbasari atau Pasar Badung untuk mendapatkan oleh-oleh khas Bali dengan harga yang lebih murah.",
+      "category": "Tips Wisata",
+      "thumbnail": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1600&auto=format&fit=crop",
+      "author": "Tim WBTour",
+      "published": true,
+      "createdAt": "2026-05-01T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "slug": "destinasi-tersembunyi-yogyakarta",
+      "title": "Destinasi Tersembunyi di Yogyakarta yang Jarang Diketahui Wisatawan",
+      "excerpt": "Yogyakarta punya lebih dari sekadar Malioboro dan Borobudur. Temukan spot-spot tersembunyi yang memukau dan belum banyak dikunjungi wisatawan.",
+      "content": "Yogyakarta memang tidak pernah kehabisan kejutan. Di balik keramaian Malioboro dan kemegahan Borobudur, tersimpan banyak destinasi tersembunyi yang sayang untuk dilewatkan.\n\n## Tebing Breksi\n\nBekas tambang batu putih yang kini disulap menjadi destinasi wisata unik. Dinding-dinding tebing yang menjulang tinggi dihiasi ukiran relief yang menakjubkan. Tempat ini juga menjadi spot foto yang sangat instagramable.\n\n## Hutan Pinus Mangunan\n\nBerlokasi di Bantul, hutan pinus ini menawarkan suasana yang sejuk dan tenang. Kamu bisa berfoto di antara deretan pohon pinus yang menjulang, atau menikmati pemandangan dari gardu pandang yang tersedia.\n\n## Pantai Timang\n\nPantai yang terkenal dengan gondola tradisionalnya ini memberikan pengalaman yang memacu adrenalin. Gondola kayu sederhana yang melintasi lautan berombak besar menjadi daya tarik utama pantai ini.\n\n## Candi Sambisari\n\nCandi Hindu yang ditemukan secara tidak sengaja pada tahun 1966 ini terletak 6,5 meter di bawah permukaan tanah. Keunikan inilah yang membuat Candi Sambisari berbeda dari candi-candi lainnya di Yogyakarta.",
+      "category": "Destinasi",
+      "thumbnail": "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1600&auto=format&fit=crop",
+      "author": "Tim WBTour",
+      "published": true,
+      "createdAt": "2026-05-08T08:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "slug": "panduan-open-trip-labuan-bajo",
+      "title": "Panduan Lengkap Open Trip Labuan Bajo untuk Pemula",
+      "excerpt": "Pertama kali mau ikut open trip ke Labuan Bajo? Jangan khawatir. Panduan lengkap ini akan membantu kamu mempersiapkan segalanya dari A sampai Z.",
+      "content": "Labuan Bajo adalah salah satu destinasi wisata paling menakjubkan di Indonesia. Dengan keindahan bawah laut, pulau-pulau eksotis, dan tentu saja Komodo, tidak heran jika tempat ini masuk dalam bucket list banyak wisatawan.\n\n## Apa itu Open Trip?\n\nOpen trip adalah perjalanan wisata yang pesertanya terbuka untuk umum. Kamu akan bergabung dengan peserta lain yang tidak saling kenal, berbagi kapal, dan menjelajahi destinasi bersama. Ini adalah cara paling hemat untuk menikmati Labuan Bajo.\n\n## Persiapan Sebelum Berangkat\n\n**Dokumen:** Pastikan KTP atau paspor kamu masih berlaku. Bawa juga kartu BPJS atau asuransi kesehatan untuk jaga-jaga.\n\n**Pakaian:** Bawa pakaian yang ringan dan cepat kering. Jangan lupa bawa baju renang, sunscreen SPF 50+, dan topi untuk melindungi dari terik matahari.\n\n**Obat-obatan:** Bawa obat anti mabuk laut jika kamu mudah mabuk. Perjalanan dengan kapal bisa cukup mengguncang terutama saat ombak besar.\n\n## Tips Selama Open Trip\n\n- Hormati sesama peserta dan guide\n- Jaga kebersihan kapal dan laut\n- Ikuti instruksi guide saat snorkeling\n- Jangan memberi makan atau mengganggu Komodo\n- Simpan sampah dan bawa pulang",
+      "category": "Panduan",
+      "thumbnail": "https://images.unsplash.com/photo-1558981124-5c03e2b2739d?q=80&w=1600&auto=format&fit=crop",
+      "author": "Tim WBTour",
+      "published": true,
+      "createdAt": "2026-05-15T08:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "slug": "wisata-keluarga-bandung",
+      "title": "10 Wisata Keluarga di Bandung yang Seru dan Terjangkau",
+      "excerpt": "Bandung tidak pernah kehabisan tempat wisata untuk keluarga. Dari alam hingga edukasi, semua ada di Kota Kembang ini dengan harga yang ramah di kantong.",
+      "content": "Bandung adalah kota yang sempurna untuk liburan keluarga. Udaranya sejuk, kulinernya lezat, dan tempat wisatanya beragam — mulai dari alam, budaya, hingga edukasi.\n\n## 1. Farmhouse Lembang\n\nSuasana pedesaan Eropa di tengah Bandung! Farmhouse Lembang menawarkan pengalaman unik dengan bangunan bergaya Eropa, hewan ternak yang bisa diajak berinteraksi, dan berbagai spot foto yang instagramable.\n\n**Tiket:** Rp 35.000 sudah termasuk minuman\n**Lokasi:** Jl. Raya Lembang No.108\n\n## 2. Tangkuban Perahu\n\nGunung berapi aktif dengan kawah yang bisa dikunjungi dari dekat. Anak-anak akan terpesona melihat asap belerang yang mengepul dari kawah Ratu. Jangan lupa bawa jaket karena suhu di kawasan ini bisa sangat dingin.\n\n## 3. Trans Studio Bandung\n\nTaman hiburan indoor terbesar di Indonesia dengan berbagai wahana seru untuk semua usia. Cocok untuk mengisi hari hujan atau menghindari terik matahari.\n\n## 4. Dusun Bambu\n\nKawasan wisata alam dengan konsep eco-tourism yang unik. Ada danau buatan, restoran di atas pohon, dan berbagai aktivitas outdoor yang menyenangkan untuk keluarga.\n\n## 5. Floating Market Lembang\n\nPasar terapung dengan konsep unik — semua transaksi menggunakan koin khusus. Berbagai kuliner khas Sunda tersedia di perahu-perahu yang mengapung di danau.\n\n## 6. Kawah Putih\n\nDanau kawah berwarna putih kehijauan yang sangat eksotis. Pemandangannya seperti dari planet lain — sangat memukau dan tidak akan terlupakan.\n\n## 7. Saung Angklung Udjo\n\nPertunjukan seni budaya Sunda yang interaktif. Pengunjung diajak bermain angklung bersama dalam suasana yang meriah dan menyenangkan.\n\n## 8. Museum Geologi Bandung\n\nMuseum yang menyimpan koleksi fosil, batuan, dan mineral dari seluruh Indonesia. Sangat edukatif untuk anak-anak. **Tiket hanya Rp 2.000 untuk pelajar!**\n\n## 9. Kebun Binatang Bandung\n\nSalah satu kebun binatang tertua di Indonesia dengan koleksi satwa yang lengkap. Anak-anak bisa belajar mengenal berbagai jenis hewan sambil bermain.\n\n## 10. Taman Hutan Raya Ir. H. Djuanda\n\nHutan kota seluas 590 hektar yang menawarkan udara segar dan jalur hiking yang ramah keluarga. Ada juga gua Belanda dan gua Jepang yang menarik untuk dijelajahi.",
+      "category": "Destinasi",
+      "thumbnail": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?q=80&w=1600&auto=format&fit=crop",
+      "author": "Tim WBTour",
+      "published": true,
+      "createdAt": "2026-05-18T08:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "slug": "checklist-persiapan-liburan",
+      "title": "Checklist Lengkap Persiapan Liburan Pertamamu",
+      "excerpt": "Baru pertama kali liburan jauh? Jangan sampai ada yang ketinggalan. Ikuti checklist lengkap ini agar perjalananmu berjalan lancar dari awal hingga akhir.",
+      "content": "Liburan pertama selalu terasa spesial sekaligus menegangkan. Banyak hal yang perlu dipersiapkan dan mudah terlupakan di tengah kegembiraan.\n\n## H-30: Perencanaan Awal\n\n**Tentukan destinasi dan budget** — Riset destinasi yang ingin dikunjungi dan sesuaikan dengan budget. Alokasikan dana darurat sekitar 20% dari total budget.\n\n**Pesan tiket dan akomodasi** — Semakin awal memesan, semakin murah harga yang didapat. Gunakan paket wisata untuk kemudahan dan penghematan.\n\n**Cek dokumen** — Pastikan KTP, paspor (jika ke luar negeri), dan SIM masih berlaku.\n\n## H-7: Persiapan Dokumen\n\n**Dokumen wajib:**\n- KTP atau Paspor\n- Tiket pesawat atau kereta (print atau simpan di HP)\n- Voucher hotel\n- Asuransi perjalanan\n- Kartu ATM dan uang tunai secukupnya\n\nFotokopi semua dokumen dan simpan terpisah dari dokumen asli. Kirim scan ke email pribadi sebagai backup.\n\n## H-3: Packing\n\n**Pakaian** — Sesuaikan dengan destinasi dan durasi. Pilih pakaian yang mudah dicuci dan cepat kering.\n\n**Elektronik** — Charger HP, powerbank, kamera, memory card cadangan, dan adaptor jika ke luar negeri.\n\n**Obat-obatan** — Obat sakit kepala, diare, mabuk perjalanan, plester, antiseptik, dan obat pribadi.\n\n## H-1: Final Check\n\nLakukan pengecekan terakhir semua barang bawaan. Konfirmasi ulang jadwal keberangkatan. Set alarm lebih awal — lebih baik terlalu awal daripada ketinggalan!\n\n## Tips Saat di Perjalanan\n\n**Jaga barang bawaan** — Selalu awasi tas dan barang berharga di tempat ramai.\n\n**Dokumentasikan perjalanan** — Foto dan video akan menjadi kenangan berharga.\n\n**Nikmati setiap momen** — Jangan terlalu sibuk dengan HP. Rasakan pengalaman secara langsung!",
+      "category": "Tips Wisata",
+      "thumbnail": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?q=80&w=1600&auto=format&fit=crop",
+      "author": "Tim WBTour",
+      "published": true,
+      "createdAt": "2026-05-20T08:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "slug": "kuliner-wajib-coba-saat-wisata",
+      "title": "Kuliner Wajib Coba Saat Wisata ke Berbagai Daerah di Indonesia",
+      "excerpt": "Wisata tidak lengkap tanpa mencicipi kuliner lokal. Dari Bali hingga Labuan Bajo, ini daftar makanan yang wajib kamu coba saat berkunjung.",
+      "content": "Salah satu bagian terbaik dari berwisata adalah mencicipi kuliner lokal yang autentik. Indonesia dengan kekayaan budayanya memiliki ragam kuliner yang luar biasa di setiap daerah.\n\n## Bali\n\n**Babi Guling** — Hidangan ikonik Bali berupa babi yang dipanggang utuh dengan bumbu rempah khas. Warung Babi Guling Ibu Oka di Ubud adalah yang paling terkenal.\n\n**Bebek Betutu** — Bebek yang dimasak dengan bumbu betutu dan dibungkus daun pisang, lalu dipanggang berjam-jam hingga empuk dan meresap.\n\n**Nasi Campur Bali** — Nasi dengan berbagai lauk khas Bali seperti ayam betutu, sate lilit, lawar, dan sambal matah. Bisa ditemukan di hampir semua warung lokal.\n\n## Yogyakarta\n\n**Gudeg** — Makanan khas Yogyakarta berupa nangka muda yang dimasak dengan santan dan gula jawa hingga berwarna coklat dan rasanya manis. Wajib dicoba di Gudeg Yu Djum.\n\n**Sate Klathak** — Sate kambing yang ditusuk dengan jeruji besi dan dibakar di atas bara arang. Teksturnya unik dan rasanya luar biasa.\n\n**Bakpia** — Oleh-oleh khas Yogyakarta berupa kue bulat berisi kacang hijau atau coklat. Bakpia Pathok 25 adalah yang paling legendaris.\n\n## Labuan Bajo\n\n**Ikan Bakar Labuan Bajo** — Ikan segar hasil tangkapan nelayan lokal yang dibakar dengan bumbu sederhana. Kesegaran ikannya tidak tertandingi!\n\n**Seafood Pasar Malam** — Setiap malam, pasar di tepi pantai Labuan Bajo dipenuhi pedagang seafood segar. Pilih sendiri ikan, udang, atau cumi yang ingin dimasak.\n\n**Kopi Flores** — Kopi arabika dari pegunungan Flores dengan cita rasa khas — sedikit asam dengan aroma yang harum.\n\n## Tips Kuliner Saat Wisata\n\n**Makan di tempat lokal** — Warung dan rumah makan lokal biasanya menyajikan makanan yang lebih autentik dan terjangkau.\n\n**Tanya rekomendasi warga** — Warga lokal adalah sumber informasi terbaik untuk menemukan kuliner tersembunyi yang lezat.\n\n**Coba hal baru** — Jangan takut mencoba makanan yang belum pernah kamu makan sebelumnya. Itulah bagian dari petualangan kuliner!",
+      "category": "Kuliner",
+      "thumbnail": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop",
+      "author": "Tim WBTour",
+      "published": true,
+      "createdAt": "2026-05-22T08:00:00.000Z"
+    }
+  ],
+  "blogIdCounter": 7,
+  "reviews": []
+}
