@@ -39,7 +39,8 @@ const { createDbConnector, MONGO_CONNECT_OPTIONS } = require('./lib/db')
 const app = express()
 const PORT = process.env.PORT || 3000
 const IS_PROD = process.env.NODE_ENV === 'production'
-const MONGO_URI = process.env.MONGO_URI || ''
+// MONGO_URL diterima sebagai alias (nama yang umum dipakai di dashboard).
+const MONGO_URI = process.env.MONGO_URI || process.env.MONGO_URL || ''
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || ''
 const ADMIN_TOKEN_SECRET = process.env.ADMIN_TOKEN_SECRET || ''
 const ORDER_WEBHOOK_URL = process.env.ORDER_WEBHOOK_URL || ''
