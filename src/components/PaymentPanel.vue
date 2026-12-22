@@ -29,19 +29,19 @@
         </div>
         <div class="flex justify-between gap-3 border-t border-slate-100 pt-2 dark:border-slate-700">
           <dt class="text-ink-500 dark:text-slate-400">{{ t('payment.total') }}</dt>
-          <dd class="font-bold text-ink-900 dark:text-white">{{ formatIDR(summary.totalPrice) }}</dd>
+          <dd class="font-bold text-ink-900 dark:text-white">{{ regionStore.formatPrice(summary.totalPrice) }}</dd>
         </div>
         <div class="flex justify-between gap-3">
           <dt class="text-ink-500 dark:text-slate-400">{{ t('payment.dp') }}</dt>
-          <dd class="font-medium text-ink-900 dark:text-white">{{ formatIDR(summary.dpAmount) }}</dd>
+          <dd class="font-medium text-ink-900 dark:text-white">{{ regionStore.formatPrice(summary.dpAmount) }}</dd>
         </div>
         <div class="flex justify-between gap-3">
           <dt class="text-ink-500 dark:text-slate-400">{{ t('payment.paid') }}</dt>
-          <dd class="font-medium text-ink-900 dark:text-white">{{ formatIDR(summary.paidAmount) }}</dd>
+          <dd class="font-medium text-ink-900 dark:text-white">{{ regionStore.formatPrice(summary.paidAmount) }}</dd>
         </div>
         <div class="flex justify-between gap-3">
           <dt class="text-ink-500 dark:text-slate-400">{{ t('payment.remaining') }}</dt>
-          <dd class="font-semibold text-brand-700 dark:text-brand-400">{{ formatIDR(summary.remaining) }}</dd>
+          <dd class="font-semibold text-brand-700 dark:text-brand-400">{{ regionStore.formatPrice(summary.remaining) }}</dd>
         </div>
       </dl>
 
@@ -95,9 +95,9 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { apiUrl, apiFetch } from '../utils/api.js'
-import { formatIDR } from '../utils/format.js'
 import { WA_NUMBER } from '../utils/wa.js'
 import { useLanguage } from '../composables/useLanguage.js'
+import { useRegionStore } from '../stores/region.js'
 import { trackEvent } from '../utils/analytics.js'
 
 const props = defineProps({
@@ -107,6 +107,7 @@ const props = defineProps({
 })
 const emit = defineEmits(['status'])
 
+const regionStore = useRegionStore()
 const { t } = useLanguage()
 
 const config = ref({ enabled: false, clientKey: '', isProduction: false })

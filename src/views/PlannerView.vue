@@ -146,7 +146,7 @@
             <dl class="space-y-1.5 text-sm">
               <div v-for="key in BREAKDOWN_KEYS" :key="key" class="flex justify-between gap-3">
                 <dt class="text-ink-600 dark:text-slate-300">{{ t(`planner.breakdown_${key}`) }}</dt>
-                <dd class="font-medium text-ink-900 dark:text-white">{{ formatIDR(rec.breakdown[key]) }}</dd>
+                <dd class="font-medium text-ink-900 dark:text-white">{{ regionStore.formatPrice(rec.breakdown[key]) }}</dd>
               </div>
             </dl>
           </div>
@@ -154,11 +154,11 @@
           <dl class="mb-5 space-y-1.5 text-sm">
             <div class="flex justify-between gap-3">
               <dt class="text-ink-600 dark:text-slate-300">{{ t('planner.pricePerPerson') }}</dt>
-              <dd class="font-semibold text-ink-900 dark:text-white">{{ formatIDR(rec.pricePerPerson) }}</dd>
+              <dd class="font-semibold text-ink-900 dark:text-white">{{ regionStore.formatPrice(rec.pricePerPerson) }}</dd>
             </div>
             <div class="flex justify-between gap-3">
               <dt class="text-ink-600 dark:text-slate-300">{{ t('planner.estimatedTotal', { pax: form.pax }) }}</dt>
-              <dd class="font-bold text-brand-700 dark:text-brand-400">{{ formatIDR(rec.estimatedTotal) }}</dd>
+              <dd class="font-bold text-brand-700 dark:text-brand-400">{{ regionStore.formatPrice(rec.estimatedTotal) }}</dd>
             </div>
           </dl>
           <p class="mb-5 text-xs leading-relaxed text-ink-500 dark:text-slate-400">{{ t('planner.estimateNote') }}</p>
@@ -185,12 +185,13 @@
 <script setup>
 import { ref } from 'vue'
 import { apiUrl, apiFetch } from '../utils/api.js'
-import { formatIDR } from '../utils/format.js'
 import { DESTINATIONS } from '../utils/destinations.js'
 import { WA_NUMBER } from '../utils/wa.js'
 import { useLanguage } from '../composables/useLanguage.js'
+import { useRegionStore } from '../stores/region.js'
 import { trackEvent } from '../utils/analytics.js'
 
+const regionStore = useRegionStore()
 const { t } = useLanguage()
 
 const INTERESTS = ['alam', 'budaya', 'kuliner', 'keluarga', 'petualangan', 'santai']
@@ -269,7 +270,7 @@ function waLink(rec) {
   const text = t('planner.waMessage', {
     title: rec.package.title,
     pax: form.value.pax,
-    total: formatIDR(rec.estimatedTotal),
+    total: regionStore.formatPrice(rec.estimatedTotal),
   })
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
 }

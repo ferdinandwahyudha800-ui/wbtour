@@ -47,8 +47,8 @@
         <button type="button" class="min-h-[44px] text-sm font-medium text-zinc-400 hover:text-white" @click="resetFilters">Reset filter</button>
         <p class="ml-auto text-sm text-zinc-400" aria-live="polite">
           <strong class="text-white">{{ filteredOrders.length }}</strong> pesanan ·
-          total <strong class="text-emerald-400">{{ formatIDR(summary.total) }}</strong> ·
-          terbayar <strong class="text-sky-400">{{ formatIDR(summary.paid) }}</strong>
+          total <strong class="text-emerald-400">{{ regionStore.formatPrice(summary.total) }}</strong> ·
+          terbayar <strong class="text-sky-400">{{ regionStore.formatPrice(summary.paid) }}</strong>
         </p>
       </div>
     </section>
@@ -80,7 +80,7 @@
               <span
                 v-if="order.promoCode"
                 class="rounded-md border border-dashed border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300"
-              >Promo {{ order.promoCode }}<span v-if="order.discountAmount"> −{{ formatIDR(order.discountAmount) }}</span></span>
+              >Promo {{ order.promoCode }}<span v-if="order.discountAmount"> −{{ regionStore.formatPrice(order.discountAmount) }}</span></span>
               <span
                 v-if="order.paymentGateway || order.paymentStatusGateway"
                 class="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-300"
@@ -101,7 +101,7 @@
               <span
                 v-for="item in order.items" :key="item.slug + item.priceOptionName"
                 class="rounded-lg border border-zinc-700/50 bg-zinc-800 px-2.5 py-1 text-[11px] text-zinc-300"
-              >{{ item.title }}{{ item.priceOptionName ? ' (' + item.priceOptionName + ')' : '' }} × {{ item.quantity || 1 }} · {{ formatIDR(item.subtotal || 0) }}</span>
+              >{{ item.title }}{{ item.priceOptionName ? ' (' + item.priceOptionName + ')' : '' }} × {{ item.quantity || 1 }} · {{ regionStore.formatPrice(item.subtotal || 0) }}</span>
             </div>
             <p v-if="order.note" class="mt-2 text-xs italic text-zinc-500">“{{ order.note }}”</p>
             <p v-if="order.adminNote" class="mt-1 text-xs text-amber-400/90">Catatan admin: {{ order.adminNote }}</p>
@@ -109,15 +109,15 @@
           <div class="text-right">
             <template v-if="hasDiscount(order)">
               <div class="text-xs text-zinc-500">
-                Subtotal <span class="text-zinc-300">{{ formatIDR(order.subtotalPrice ?? (Number(order.totalPrice) || 0) + (Number(order.discountAmount) || 0)) }}</span>
+                Subtotal <span class="text-zinc-300">{{ regionStore.formatPrice(order.subtotalPrice ?? (Number(order.totalPrice) || 0) + (Number(order.discountAmount) || 0)) }}</span>
               </div>
               <div class="text-xs text-emerald-400">
-                Diskon<span v-if="order.promoCode"> ({{ order.promoCode }})</span> −{{ formatIDR(order.discountAmount) }}
+                Diskon<span v-if="order.promoCode"> ({{ order.promoCode }})</span> −{{ regionStore.formatPrice(order.discountAmount) }}
               </div>
             </template>
-            <div class="font-bold text-emerald-400">{{ formatIDR(order.totalPrice) }}</div>
-            <div class="mt-1 text-xs text-zinc-500">DP {{ formatIDR(order.dpAmount || 0) }}</div>
-            <div class="text-xs text-zinc-500">Terbayar {{ formatIDR(effectivePaid(order)) }}</div>
+            <div class="font-bold text-emerald-400">{{ regionStore.formatPrice(order.totalPrice) }}</div>
+            <div class="mt-1 text-xs text-zinc-500">DP {{ regionStore.formatPrice(order.dpAmount || 0) }}</div>
+            <div class="text-xs text-zinc-500">Terbayar {{ regionStore.formatPrice(effectivePaid(order)) }}</div>
             <div v-if="order.paymentGateway || order.paymentStatusGateway" class="mt-1 text-xs text-sky-400/90">
               {{ gatewayLabel(order) }}
             </div>
@@ -199,6 +199,7 @@ import {
 } from '@/utils/adminOrders.js'
 
 const admin = useAdminStore()
+const regionStore = useRegionStore()
 const orders = ref([])
 const loading = ref(true)
 const error = ref('')

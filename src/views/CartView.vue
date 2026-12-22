@@ -68,8 +68,8 @@
                 <p v-if="item.priceOptionName" class="text-xs text-emerald-600 mt-1">{{ item.priceOptionName }}</p>
                 <div class="flex items-center justify-between mt-3 flex-wrap gap-2">
                   <div>
-                    <div class="text-sm font-bold text-gray-900 dark:text-white">{{ formatIDR(item.price * item.quantity) }}</div>
-                    <div class="text-xs text-gray-400">{{ formatIDR(item.price) }} {{ t('common.perPax') }}</div>
+                    <div class="text-sm font-bold text-gray-900 dark:text-white">{{ regionStore.formatPrice(item.price * item.quantity) }}</div>
+                    <div class="text-xs text-gray-400">{{ regionStore.formatPrice(item.price) }} {{ t('common.perPax') }}</div>
                   </div>
                   <div class="flex items-center gap-2">
                     <button type="button" :aria-label="t('common.decreasePax')" @click="cart.setQuantity(item.id, item.quantity - 1)"
@@ -163,16 +163,16 @@
             <div class="space-y-3 mb-5">
               <div v-for="item in cart.items" :key="item.id" class="flex justify-between text-sm">
                 <span class="text-gray-500 dark:text-gray-400 truncate mr-2 max-w-[140px]">{{ item.title }} × {{ item.quantity }}</span>
-                <span class="text-gray-700 dark:text-gray-300 font-medium flex-shrink-0">{{ formatIDR(item.price * item.quantity) }}</span>
+                <span class="text-gray-700 dark:text-gray-300 font-medium flex-shrink-0">{{ regionStore.formatPrice(item.price * item.quantity) }}</span>
               </div>
             </div>
 
             <div class="border-t border-gray-100 dark:border-slate-700 pt-4 mb-6">
               <div class="flex justify-between">
                 <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ t('common.total') }}</span>
-                <span class="text-base font-bold text-gray-900 dark:text-white">{{ formatIDR(cart.totalPrice) }}</span>
+                <span class="text-base font-bold text-gray-900 dark:text-white">{{ regionStore.formatPrice(cart.totalPrice) }}</span>
               </div>
-              <p class="text-xs text-gray-400 mt-1">{{ t('cart.summaryMeta', { packages: cart.items.length, pax: cart.totalItems, dp: formatIDR(Math.round(cart.totalPrice * 0.3)) }) }}</p>
+              <p class="text-xs text-gray-400 mt-1">{{ t('cart.summaryMeta', { packages: cart.items.length, pax: cart.totalItems, dp: regionStore.formatPrice(Math.round(cart.totalPrice * 0.3)) }) }}</p>
             </div>
 
             <RouterLink :to="{ name: 'booking', query: { source: 'cart' } }"
@@ -197,10 +197,11 @@ import { ref } from 'vue'
 import { apiUrl, apiFetch } from '../utils/api.js'
 import { useCartStore } from '../stores/keranjang'
 import { getWhatsAppLink } from '../utils/wa'
-import { formatIDR } from '../utils/format.js'
 import { useLanguage } from '../composables/useLanguage.js'
+import { useRegionStore } from '../stores/region.js'
 
 const cart = useCartStore()
+const regionStore = useRegionStore()
 const { t } = useLanguage()
 
 // Itinerary accordion

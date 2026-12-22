@@ -23,25 +23,25 @@
         <div class="max-w-sm mx-auto text-left space-y-2 text-sm mb-8">
           <div v-for="item in order.items" :key="item.slug + item.priceOptionName" class="flex justify-between gap-3">
             <span class="text-gray-500 dark:text-gray-400">{{ item.title }} × {{ item.quantity }}</span>
-            <span class="font-medium text-gray-800 dark:text-gray-200">{{ formatIDR(item.subtotal) }}</span>
+            <span class="font-medium text-gray-800 dark:text-gray-200">{{ regionStore.formatPrice(item.subtotal) }}</span>
           </div>
           <template v-if="order.discountAmount > 0">
             <div class="flex justify-between border-t border-gray-100 dark:border-slate-700 pt-2">
               <span class="text-gray-500 dark:text-gray-400">{{ t('common.subtotal') }}</span>
-              <span class="font-medium text-gray-800 dark:text-gray-200">{{ formatIDR(order.subtotalPrice) }}</span>
+              <span class="font-medium text-gray-800 dark:text-gray-200">{{ regionStore.formatPrice(order.subtotalPrice) }}</span>
             </div>
             <div class="flex justify-between">
               <span class="text-gray-500 dark:text-gray-400">{{ t('booking.promoDiscount', { code: order.promoCode || '' }) }}</span>
-              <span class="font-medium text-emerald-600">-{{ formatIDR(order.discountAmount) }}</span>
+              <span class="font-medium text-emerald-600">-{{ regionStore.formatPrice(order.discountAmount) }}</span>
             </div>
           </template>
           <div class="flex justify-between" :class="{ 'border-t border-gray-100 dark:border-slate-700 pt-2': !(order.discountAmount > 0) }">
             <span class="font-semibold text-gray-900 dark:text-white">{{ t('common.total') }}</span>
-            <span class="font-bold text-gray-900 dark:text-white">{{ formatIDR(order.totalPrice) }}</span>
+            <span class="font-bold text-gray-900 dark:text-white">{{ regionStore.formatPrice(order.totalPrice) }}</span>
           </div>
           <div class="flex justify-between">
             <span class="text-gray-500 dark:text-gray-400">{{ t('common.dp30') }}</span>
-            <span class="font-semibold text-emerald-600">{{ formatIDR(order.dpAmount) }}</span>
+            <span class="font-semibold text-emerald-600">{{ regionStore.formatPrice(order.dpAmount) }}</span>
           </div>
           <div class="flex justify-between">
             <span class="text-gray-500 dark:text-gray-400">{{ t('booking.departureDate') }}</span>
@@ -82,7 +82,7 @@
                   <span v-if="item.priceOptionName" class="text-gray-400">({{ item.priceOptionName }})</span>
                   × {{ item.quantity }}
                 </span>
-                <span class="font-medium text-gray-900 dark:text-white">{{ formatIDR(item.price * item.quantity) }}</span>
+                <span class="font-medium text-gray-900 dark:text-white">{{ regionStore.formatPrice(item.price * item.quantity) }}</span>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 gap-4">
@@ -141,19 +141,19 @@
             <h2 class="text-sm font-semibold text-gray-900 dark:text-white mb-4">{{ t('common.summary') }}</h2>
             <div class="flex justify-between text-sm mb-2">
               <span class="text-gray-500 dark:text-gray-400">{{ t('common.subtotal') }}</span>
-              <span class="font-medium text-gray-900 dark:text-white">{{ formatIDR(estimatedTotal) }}</span>
+              <span class="font-medium text-gray-900 dark:text-white">{{ regionStore.formatPrice(estimatedTotal) }}</span>
             </div>
             <div v-if="promoApplied" class="flex justify-between text-sm mb-2">
               <span class="text-gray-500 dark:text-gray-400">{{ t('booking.promoDiscount', { code: promoApplied.code }) }}</span>
-              <span class="font-medium text-emerald-600">-{{ formatIDR(promoApplied.discount) }}</span>
+              <span class="font-medium text-emerald-600">-{{ regionStore.formatPrice(promoApplied.discount) }}</span>
             </div>
             <div class="flex justify-between text-sm mb-2">
               <span class="text-gray-500 dark:text-gray-400">{{ t('common.totalEstimate') }}</span>
-              <span class="font-bold text-gray-900 dark:text-white">{{ formatIDR(finalTotal) }}</span>
+              <span class="font-bold text-gray-900 dark:text-white">{{ regionStore.formatPrice(finalTotal) }}</span>
             </div>
             <div class="flex justify-between text-sm mb-4">
               <span class="text-gray-500 dark:text-gray-400">{{ t('common.dp30') }}</span>
-              <span class="font-semibold text-emerald-600">{{ formatIDR(Math.round(finalTotal * 0.3)) }}</span>
+              <span class="font-semibold text-emerald-600">{{ regionStore.formatPrice(Math.round(finalTotal * 0.3)) }}</span>
             </div>
 
             <!-- Kode promo: pratinjau dari server, total resmi tetap server -->
@@ -185,7 +185,7 @@
                 >{{ t('booking.promoRemove') }}</button>
               </div>
               <p v-if="promoApplied" class="mt-2 text-xs font-medium text-emerald-600" role="status">
-                {{ t('booking.promoApplied', { code: promoApplied.code, amount: formatIDR(promoApplied.discount) }) }}
+                {{ t('booking.promoApplied', { code: promoApplied.code, amount: regionStore.formatPrice(promoApplied.discount) }) }}
               </p>
               <p v-else-if="promoError" class="mt-2 text-xs text-red-500" role="alert">{{ promoError }}</p>
             </div>
@@ -210,14 +210,15 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useCartStore } from '../stores/keranjang'
 import { apiUrl, apiFetch } from '../utils/api.js'
-import { formatIDR } from '../utils/format.js'
 import { useLanguage } from '../composables/useLanguage.js'
+import { useRegionStore } from '../stores/region.js'
 import PaymentPanel from '../components/PaymentPanel.vue'
 import { normalizePhoneID, buildBookingWhatsAppLink } from '../utils/wa.js'
 import { trackEvent } from '../utils/analytics.js'
 
 const route = useRoute()
 const cart = useCartStore()
+const regionStore = useRegionStore()
 const { t, formatDate } = useLanguage()
 const fromCart = computed(() => route.query.source === 'cart')
 const loading = ref(false)

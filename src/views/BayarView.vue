@@ -49,8 +49,10 @@ import PaymentPanel from '../components/PaymentPanel.vue'
 import { apiUrl, apiFetch } from '../utils/api.js'
 import { WA_NUMBER } from '../utils/wa.js'
 import { useLanguage } from '../composables/useLanguage.js'
+import { useRegionStore } from '../stores/region.js'
 import { trackEvent } from '../utils/analytics.js'
 
+const regionStore = useRegionStore()
 const { t } = useLanguage()
 const route = useRoute()
 const bookingCode = computed(() => String(route.params.bookingCode || ''))

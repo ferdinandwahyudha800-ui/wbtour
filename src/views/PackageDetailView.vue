@@ -191,7 +191,7 @@
               {{ selectedOption ? t('detail.priceOptionLabel', { name: selectedOption }) : t('detail.startingPrice') }}
             </div>
             <div class="text-2xl font-bold text-ink-900 dark:text-white">
-              {{ formatIDR(unitPrice) }}<span class="text-xs font-normal text-ink-500 dark:text-slate-400">{{ t('common.perPerson') }}</span>
+              {{ regionStore.formatPrice(unitPrice) }}<span class="text-xs font-normal text-ink-500 dark:text-slate-400">{{ t('common.perPerson') }}</span>
             </div>
           </div>
 
@@ -208,7 +208,7 @@
                   <input v-model="selectedOption" type="radio" name="price-option" :value="opt.name" class="accent-emerald-600" />
                   {{ opt.name }}
                 </span>
-                <span class="font-semibold text-brand-700 dark:text-brand-400">{{ formatIDR(opt.price) }}</span>
+                <span class="font-semibold text-brand-700 dark:text-brand-400">{{ regionStore.formatPrice(opt.price) }}</span>
               </label>
             </div>
           </fieldset>
@@ -239,11 +239,11 @@
 
           <div class="mb-1 flex justify-between text-sm">
             <span class="text-ink-600 dark:text-slate-300">{{ t('common.totalEstimate') }}</span>
-            <strong class="text-ink-900 dark:text-white">{{ formatIDR(unitPrice * pax) }}</strong>
+            <strong class="text-ink-900 dark:text-white">{{ regionStore.formatPrice(unitPrice * pax) }}</strong>
           </div>
           <div class="mb-6 flex justify-between text-sm">
             <span class="text-ink-600 dark:text-slate-300">{{ t('common.dp30') }}</span>
-            <span class="text-ink-900 dark:text-white">{{ formatIDR(Math.round(unitPrice * pax * 0.3)) }}</span>
+            <span class="text-ink-900 dark:text-white">{{ regionStore.formatPrice(Math.round(unitPrice * pax * 0.3)) }}</span>
           </div>
 
           <ul class="mb-6 space-y-2 text-sm text-ink-600 dark:text-slate-300">
@@ -282,7 +282,7 @@
       <div class="mx-auto flex max-w-6xl items-center gap-3">
         <div class="min-w-0 flex-1">
           <div class="text-[11px] text-ink-500 dark:text-slate-400">{{ t('detail.totalForPax', { count: pax }) }}</div>
-          <div class="truncate text-base font-bold text-ink-900 dark:text-white">{{ formatIDR(unitPrice * pax) }}</div>
+          <div class="truncate text-base font-bold text-ink-900 dark:text-white">{{ regionStore.formatPrice(unitPrice * pax) }}</div>
         </div>
         <a
           :href="askWaLink"
@@ -305,10 +305,10 @@ import PackageCard from '../components/PackageCard.vue'
 import { usePackageDetail } from '../composables/usePackages.js'
 import { useCartStore } from '../stores/keranjang.js'
 import { useWishlistStore } from '../stores/wishlist.js'
+import { useRegionStore } from '../stores/region.js'
 import { useLanguage } from '../composables/useLanguage.js'
 import { useToastStore } from '../stores/toast.js'
 import { getWhatsAppLink } from '../utils/wa.js'
-import { formatIDR } from '../utils/format.js'
 import { sizedImage, imageSrcset } from '../utils/image.js'
 import { apiUrl, apiFetch } from '../utils/api.js'
 import ReviewSection from '../components/ReviewSection.vue'
@@ -321,6 +321,7 @@ const router = useRouter()
 const { pkg, loading, error, fetchPackage } = usePackageDetail()
 const cart = useCartStore()
 const wishlist = useWishlistStore()
+const regionStore = useRegionStore()
 const toast = useToastStore()
 const { t, currentLang, formatDate } = useLanguage()
 

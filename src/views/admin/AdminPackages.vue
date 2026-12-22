@@ -24,7 +24,7 @@
             <h2 class="text-sm font-semibold text-white">{{ pkg.title }}</h2>
             <p class="mt-0.5 truncate font-mono text-[11px] text-zinc-600">{{ pkg.slug }}</p>
             <p class="mt-1 text-xs text-zinc-400">{{ pkg.city }} · {{ pkg.days }}H {{ pkg.nights }}M · {{ pkg.type === 'open' ? 'Open' : 'Private' }}{{ pkg.active === false ? ' · Nonaktif' : '' }}{{ pkg.featured ? ' · Unggulan' : '' }}</p>
-            <p class="mt-1 text-sm font-bold text-emerald-400">{{ formatIDR(pkg.price) }}</p>
+            <p class="mt-1 text-sm font-bold text-emerald-400">{{ regionStore.formatPrice(pkg.price) }}</p>
           </div>
         </div>
         <div class="mt-3 grid grid-cols-3 gap-2">
@@ -64,7 +64,7 @@
             </td>
             <td class="px-6 py-4 text-zinc-400 text-sm">{{ pkg.city }}</td>
             <td class="px-6 py-4 text-zinc-400 text-sm">{{ pkg.days }}H {{ pkg.nights }}M</td>
-            <td class="px-6 py-4 text-emerald-400 font-semibold text-sm">{{ formatIDR(pkg.price) }}</td>
+            <td class="px-6 py-4 text-emerald-400 font-semibold text-sm">{{ regionStore.formatPrice(pkg.price) }}</td>
             <td class="px-6 py-4 text-right">
               <div class="flex items-center justify-end gap-1.5">
                 <button @click="exportPDF(pkg)" class="px-3 py-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/15 rounded-lg transition-colors" title="Export PDF Itinerary">
@@ -364,6 +364,7 @@ import PackageCard from '@/components/PackageCard.vue'
 import { apiUrl, apiFetch } from '@/utils/api.js'
 
 const admin = useAdminStore()
+const regionStore = useRegionStore()
 const packages = ref([])
 const loading = ref(true)
 const showForm = ref(false)

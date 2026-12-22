@@ -85,7 +85,7 @@
               <div class="truncate text-sm font-medium text-zinc-100">{{ pkg.title }}</div>
               <div class="text-xs text-zinc-500">{{ pkg.orders }} pesanan · {{ pkg.pax }} peserta</div>
             </div>
-            <span class="shrink-0 text-sm font-semibold text-emerald-400">{{ formatIDR(pkg.revenue) }}</span>
+            <span class="shrink-0 text-sm font-semibold text-emerald-400">{{ regionStore.formatPrice(pkg.revenue) }}</span>
           </li>
         </ol>
       </section>
@@ -113,7 +113,7 @@
               <span v-if="order.departureDate"> · {{ formatDay(String(order.departureDate).slice(0, 10)) }}</span>
             </div>
           </div>
-          <span class="text-sm font-semibold text-emerald-400">{{ formatIDR(order.totalPrice) }}</span>
+          <span class="text-sm font-semibold text-emerald-400">{{ regionStore.formatPrice(order.totalPrice) }}</span>
           <span :class="statusClass(order.status)" class="inline-flex items-center rounded-lg border px-2.5 py-1 text-[11px] font-medium">
             {{ statusLabel(order.status) }}
           </span>
@@ -131,6 +131,7 @@ import { apiUrl, apiFetch } from '@/utils/api.js'
 import { statusLabel, statusClass } from '@/utils/adminOrders.js'
 
 const admin = useAdminStore()
+const regionStore = useRegionStore()
 const stats = ref(null)
 const recentOrders = ref([])
 const packages = ref([])
@@ -144,7 +145,7 @@ const trendMax = computed(() => Math.max(1, ...(stats.value?.trend30Days || []).
 const statCards = computed(() => stats.value ? [
   { label: 'Pesanan Hari Ini', value: stats.value.ordersToday, color: 'text-white', sub: `${stats.value.pendingOrders} menunggu tindak lanjut`, to: '/admin/panel/orders' },
   { label: 'Berangkat 7 Hari', value: stats.value.departuresNext7Days, color: 'text-sky-400', sub: 'jadwal keberangkatan', to: '/admin/panel/packages' },
-  { label: 'Pendapatan Bulan Ini', value: formatIDR(stats.value.revenueThisMonth), color: 'text-emerald-400', sub: 'dari pembayaran tercatat', to: '/admin/panel/orders' },
+  { label: 'Pendapatan Bulan Ini', value: regionStore.formatPrice(stats.value.revenueThisMonth), color: 'text-emerald-400', sub: 'dari pembayaran tercatat', to: '/admin/panel/orders' },
   { label: 'Review Menunggu', value: stats.value.pendingReviews, color: stats.value.pendingReviews ? 'text-amber-400' : 'text-white', sub: 'perlu moderasi', to: '/admin/panel/reviews' },
 ] : [])
 

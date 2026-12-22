@@ -66,7 +66,7 @@
         <div>
           <div class="mb-0.5 text-xs text-ink-500 dark:text-slate-400">{{ t('common.startingFrom') }}</div>
           <div class="text-base font-bold text-ink-900 dark:text-white">
-            {{ formatIDR(pkg.price) }}<span class="text-xs font-normal text-ink-500 dark:text-slate-400">{{ t('common.perPerson') }}</span>
+            {{ regionStore.formatPrice(pkg.price) }}<span class="text-xs font-normal text-ink-500 dark:text-slate-400">{{ t('common.perPerson') }}</span>
           </div>
         </div>
         <button
@@ -87,9 +87,9 @@ import { computed } from 'vue'
 import { useCartStore } from '../stores/keranjang.js'
 import { useWishlistStore } from '../stores/wishlist.js'
 import { useToastStore } from '../stores/toast.js'
+import { useRegionStore } from '../stores/region.js'
 import { useLanguage } from '../composables/useLanguage.js'
 import { trackEvent } from '../utils/analytics.js'
-import { formatIDR } from '../utils/format.js'
 import { sizedImage, imageSrcset } from '../utils/image.js'
 
 const props = defineProps({
@@ -98,6 +98,8 @@ const props = defineProps({
   query: { type: Object, default: () => ({}) },
   headingTag: { type: String, default: 'h3' },
 })
+
+const regionStore = useRegionStore()
 
 const cart = useCartStore()
 const wishlist = useWishlistStore()

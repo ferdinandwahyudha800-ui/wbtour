@@ -111,10 +111,10 @@
             <div class="mt-2 text-lg font-bold text-white">{{ discountLabel(promo) }}</div>
             <dl class="mt-2 space-y-1 text-xs text-zinc-500">
               <div v-if="promo.type === 'percent' && promo.maxDiscount">
-                Maks. diskon <span class="text-zinc-300">{{ formatIDR(promo.maxDiscount) }}</span>
+                Maks. diskon <span class="text-zinc-300">{{ regionStore.formatPrice(promo.maxDiscount) }}</span>
               </div>
               <div>
-                Min. belanja <span class="text-zinc-300">{{ promo.minSpend ? formatIDR(promo.minSpend) : 'tanpa minimum' }}</span>
+                Min. belanja <span class="text-zinc-300">{{ promo.minSpend ? regionStore.formatPrice(promo.minSpend) : 'tanpa minimum' }}</span>
               </div>
               <div>
                 Kuota terpakai
@@ -161,6 +161,7 @@ import { formatIDR } from '@/utils/format.js'
 import { apiUrl, apiFetch } from '@/utils/api.js'
 
 const admin = useAdminStore()
+const regionStore = useRegionStore()
 const promos = ref([])
 const loading = ref(true)
 const error = ref('')
@@ -331,7 +332,7 @@ async function deletePromo(promo) {
 function discountLabel(promo) {
   return promo.type === 'percent'
     ? `Diskon ${promo.value}%`
-    : `Diskon ${formatIDR(promo.value)}`
+    : `Diskon ${regionStore.formatPrice(promo.value)}`
 }
 function statusInfo(promo) {
   const now = Date.now()
