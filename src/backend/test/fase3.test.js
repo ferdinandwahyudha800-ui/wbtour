@@ -109,17 +109,20 @@ test('seo helper: packageSeo tanpa review TIDAK punya aggregateRating', async ()
   assert.ok(seo.title.includes('Bandung 2D1N'))
   assert.equal(seo.canonical, 'https://wahyubandungtour.com/packages/bandung-2d1n-lembang')
   assert.equal(seo.image, 'https://images.unsplash.com/foto.jpg')
-  assert.equal(seo.jsonLd['@type'], 'TouristTrip')
-  assert.equal(seo.jsonLd.offers.price, 850000)
-  assert.equal(seo.jsonLd.offers.priceCurrency, 'IDR')
-  assert.equal(seo.jsonLd.aggregateRating, undefined)
+  // jsonLd is now an array: [TouristTrip, BreadcrumbList]
+  assert.ok(Array.isArray(seo.jsonLd))
+  assert.equal(seo.jsonLd[0]['@type'], 'TouristTrip')
+  assert.equal(seo.jsonLd[0].offers.price, 850000)
+  assert.equal(seo.jsonLd[0].offers.priceCurrency, 'IDR')
+  assert.equal(seo.jsonLd[0].aggregateRating, undefined)
+  assert.equal(seo.jsonLd[1]['@type'], 'BreadcrumbList')
   assert.equal(reviewSummary([]), null)
   assert.equal(reviewSummary([{ rating: 5, approved: false }]), null)
 
   const withReviews = packageSeo(pkg, [
     { rating: 5, approved: true }, { rating: 4, approved: true },
   ])
-  assert.deepEqual(withReviews.jsonLd.aggregateRating, {
+  assert.deepEqual(withReviews.jsonLd[0].aggregateRating, {
     '@type': 'AggregateRating', ratingValue: 4.5, reviewCount: 2,
   })
 

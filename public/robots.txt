@@ -2,7 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /cart
+Disallow: /wishlist
 Disallow: /booking
+Disallow: /bayar
 
 # Sitemap dinamis disajikan backend lewat Netlify Function
 # (redirect /sitemap.xml di netlify.toml). Baris di bawah menunjuk

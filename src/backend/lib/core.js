@@ -229,9 +229,9 @@ function sanitizePackageInput(body, { partial = false } = {}) {
   if (data.priceOptions !== undefined) {
     data.priceOptions = Array.isArray(data.priceOptions)
       ? data.priceOptions
-          .filter(o => o && o.name && Number(o.price) > 0)
-          .map(o => ({ name: String(o.name).trim().slice(0, 80), price: Number(o.price) }))
-          .slice(0, 20)
+        .filter(o => o && o.name && Number(o.price) > 0)
+        .map(o => ({ name: String(o.name).trim().slice(0, 80), price: Number(o.price) }))
+        .slice(0, 20)
       : []
   }
   for (const f of ['title', 'city', 'thumbnail', 'thumbnailLarge', 'seoTitle', 'seoDescription']) {
@@ -378,7 +378,8 @@ const SITE_BASE_URL = 'https://wahyubandungtour.com'
 // sengaja TIDAK ada di sini.
 const STATIC_SITEMAP_ROUTES = [
   '/', '/packages', '/planner', '/blog',
-  '/faq', '/kebijakan-pembatalan', '/privasi', '/syarat-ketentuan',
+  '/faq', '/tentang-kami', '/kontak',
+  '/kebijakan-pembatalan', '/privasi', '/syarat-ketentuan',
 ]
 function escapeXml(s) {
   return String(s)
@@ -411,207 +412,207 @@ function buildSitemapXml({ baseUrl = SITE_BASE_URL, packages = [], blogs = [] } 
 
 
 // ---------- Fase 4: jadwal, kuota, pesanan, dashboard ----------
-const ORDER_STATUSES = ['pending','waiting_dp','dp_paid','paid','departed','confirmed','cancelled']
-const PAYMENT_STATUSES = ['unpaid','dp_paid','paid']
+const ORDER_STATUSES = ['pending', 'waiting_dp', 'dp_paid', 'paid', 'departed', 'confirmed', 'cancelled']
+const PAYMENT_STATUSES = ['unpaid', 'dp_paid', 'paid']
 const ORDER_STATUS_LABELS = {
-  pending:'Baru', waiting_dp:'Menunggu DP', dp_paid:'DP Masuk', paid:'Lunas',
-  departed:'Berangkat', confirmed:'Terkonfirmasi', cancelled:'Dibatalkan',
+  pending: 'Baru', waiting_dp: 'Menunggu DP', dp_paid: 'DP Masuk', paid: 'Lunas',
+  departed: 'Berangkat', confirmed: 'Terkonfirmasi', cancelled: 'Dibatalkan',
 }
-const PAYMENT_STATUS_LABELS = { unpaid:'Belum bayar', dp_paid:'DP masuk', paid:'Lunas' }
-function isDateString(v){
-  if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false
-  const [y,m,d]=v.split('-').map(Number); const dt=new Date(Date.UTC(y,m-1,d))
-  return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d
+const PAYMENT_STATUS_LABELS = { unpaid: 'Belum bayar', dp_paid: 'DP masuk', paid: 'Lunas' }
+function isDateString(v) {
+  if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false
+  const [y, m, d] = v.split('-').map(Number); const dt = new Date(Date.UTC(y, m - 1, d))
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d
 }
-function dateStringOf(value){
-  if(!value) return ''
-  if(typeof value==='string' && isDateString(value.slice(0,10))) return value.slice(0,10)
-  const d=value instanceof Date?value:new Date(value)
-  return Number.isNaN(d.getTime())?'':d.toISOString().slice(0,10)
+function dateStringOf(value) {
+  if (!value) return ''
+  if (typeof value === 'string' && isDateString(value.slice(0, 10))) return value.slice(0, 10)
+  const d = value instanceof Date ? value : new Date(value)
+  return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10)
 }
 // Kunci tanggal Asia/Jakarta agar "hari ini/bulan ini" sesuai operasional.
-function jakartaDateKey(value=new Date()){
-  const d=value instanceof Date?value:new Date(value)
-  if(Number.isNaN(d.getTime())) return ''
-  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)
+function jakartaDateKey(value = new Date()) {
+  const d = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(d.getTime())) return ''
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d)
 }
-function addDaysKey(key,days){
-  const [y,m,d]=key.split('-').map(Number)
-  return new Date(Date.UTC(y,m-1,d+days)).toISOString().slice(0,10)
+function addDaysKey(key, days) {
+  const [y, m, d] = key.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10)
 }
-function validateDepartureInput(body,{partial=false,todayKey=jakartaDateKey()}={}){
-  const b=body&&typeof body==='object'?body:{}; const data={}; const errors=[]
-  if(!partial||b.packageSlug!==undefined){
-    data.packageSlug=String(b.packageSlug||'').trim()
-    if(!isSafeSlug(data.packageSlug)) errors.push('packageSlug tidak valid')
+function validateDepartureInput(body, { partial = false, todayKey = jakartaDateKey() } = {}) {
+  const b = body && typeof body === 'object' ? body : {}; const data = {}; const errors = []
+  if (!partial || b.packageSlug !== undefined) {
+    data.packageSlug = String(b.packageSlug || '').trim()
+    if (!isSafeSlug(data.packageSlug)) errors.push('packageSlug tidak valid')
   }
-  if(!partial||b.date!==undefined){
-    data.date=String(b.date||'').trim()
-    if(!isDateString(data.date)) errors.push('date harus format YYYY-MM-DD yang valid')
-    else if(!partial&&data.date<todayKey) errors.push('date tidak boleh lampau')
+  if (!partial || b.date !== undefined) {
+    data.date = String(b.date || '').trim()
+    if (!isDateString(data.date)) errors.push('date harus format YYYY-MM-DD yang valid')
+    else if (!partial && data.date < todayKey) errors.push('date tidak boleh lampau')
   }
-  if(!partial||b.quota!==undefined){
-    data.quota=Number(b.quota)
-    if(!Number.isInteger(data.quota)||data.quota<0||data.quota>10000) errors.push('quota harus bilangan bulat 0 sampai 10000')
+  if (!partial || b.quota !== undefined) {
+    data.quota = Number(b.quota)
+    if (!Number.isInteger(data.quota) || data.quota < 0 || data.quota > 10000) errors.push('quota harus bilangan bulat 0 sampai 10000')
   }
-  if(b.status!==undefined){
-    data.status=String(b.status).trim().toLowerCase()
-    if(!['open','closed'].includes(data.status)) errors.push('status harus open atau closed')
-  } else if(!partial) data.status='open'
-  if(b.note!==undefined) data.note=String(b.note||'').trim().slice(0,300)
-  else if(!partial) data.note=''
-  return {data,errors}
+  if (b.status !== undefined) {
+    data.status = String(b.status).trim().toLowerCase()
+    if (!['open', 'closed'].includes(data.status)) errors.push('status harus open atau closed')
+  } else if (!partial) data.status = 'open'
+  if (b.note !== undefined) data.note = String(b.note || '').trim().slice(0, 300)
+  else if (!partial) data.note = ''
+  return { data, errors }
 }
-function departureRemaining(dep){ return Math.max(0,(Number(dep&&dep.quota)||0)-(Number(dep&&dep.booked)||0)) }
-function checkDepartureQuota(dep,pax){
-  if(!dep) return {ok:true,reason:'no-schedule',remaining:null}
-  const remaining=departureRemaining(dep)
-  if(dep.status==='closed') return {ok:false,reason:'closed',remaining}
-  if(!Number.isInteger(pax)||pax<1) return {ok:false,reason:'invalid-pax',remaining}
-  if(pax>remaining) return {ok:false,reason:'full',remaining}
-  return {ok:true,reason:'available',remaining}
+function departureRemaining(dep) { return Math.max(0, (Number(dep && dep.quota) || 0) - (Number(dep && dep.booked) || 0)) }
+function checkDepartureQuota(dep, pax) {
+  if (!dep) return { ok: true, reason: 'no-schedule', remaining: null }
+  const remaining = departureRemaining(dep)
+  if (dep.status === 'closed') return { ok: false, reason: 'closed', remaining }
+  if (!Number.isInteger(pax) || pax < 1) return { ok: false, reason: 'invalid-pax', remaining }
+  if (pax > remaining) return { ok: false, reason: 'full', remaining }
+  return { ok: true, reason: 'available', remaining }
 }
-function shouldReturnQuota(prevStatus,nextStatus){
-  return prevStatus!=='cancelled'&&nextStatus==='cancelled'
+function shouldReturnQuota(prevStatus, nextStatus) {
+  return prevStatus !== 'cancelled' && nextStatus === 'cancelled'
 }
-function shouldReserveQuota(prevStatus,nextStatus){
-  return prevStatus==='cancelled'&&nextStatus!=='cancelled'
+function shouldReserveQuota(prevStatus, nextStatus) {
+  return prevStatus === 'cancelled' && nextStatus !== 'cancelled'
 }
-function effectivePaidAmount(order){
-  if(!order||order.status==='cancelled') return 0
-  const paid=Number(order.paidAmount)
-  if(Number.isFinite(paid)&&paid>0) return Math.min(paid,Number(order.totalPrice)||paid)
-  if(order.paymentStatus==='paid'||order.status==='paid') return Number(order.totalPrice)||0
-  if(order.paymentStatus==='dp_paid'||order.status==='dp_paid') return Number(order.dpAmount)||0
-  if(order.status==='confirmed') return Number(order.totalPrice)||0 // data lama
+function effectivePaidAmount(order) {
+  if (!order || order.status === 'cancelled') return 0
+  const paid = Number(order.paidAmount)
+  if (Number.isFinite(paid) && paid > 0) return Math.min(paid, Number(order.totalPrice) || paid)
+  if (order.paymentStatus === 'paid' || order.status === 'paid') return Number(order.totalPrice) || 0
+  if (order.paymentStatus === 'dp_paid' || order.status === 'dp_paid') return Number(order.dpAmount) || 0
+  if (order.status === 'confirmed') return Number(order.totalPrice) || 0 // data lama
   return 0
 }
-function sanitizeOrderPatch(body,order={}){
-  const b=body&&typeof body==='object'?body:{}; const data={}; const errors=[]
-  if(b.status!==undefined){
-    data.status=String(b.status).trim().toLowerCase()
-    if(!ORDER_STATUSES.includes(data.status)) errors.push('status tidak valid')
+function sanitizeOrderPatch(body, order = {}) {
+  const b = body && typeof body === 'object' ? body : {}; const data = {}; const errors = []
+  if (b.status !== undefined) {
+    data.status = String(b.status).trim().toLowerCase()
+    if (!ORDER_STATUSES.includes(data.status)) errors.push('status tidak valid')
   }
-  if(b.paymentStatus!==undefined){
-    data.paymentStatus=String(b.paymentStatus).trim().toLowerCase()
-    if(!PAYMENT_STATUSES.includes(data.paymentStatus)) errors.push('paymentStatus tidak valid')
+  if (b.paymentStatus !== undefined) {
+    data.paymentStatus = String(b.paymentStatus).trim().toLowerCase()
+    if (!PAYMENT_STATUSES.includes(data.paymentStatus)) errors.push('paymentStatus tidak valid')
   }
-  if(b.paidAmount!==undefined){
-    data.paidAmount=Number(b.paidAmount)
-    const total=Number(order.totalPrice)||0
-    if(!Number.isFinite(data.paidAmount)||data.paidAmount<0||(total>0&&data.paidAmount>total)) errors.push('paidAmount harus 0 sampai total pesanan')
-    else data.paidAmount=Math.round(data.paidAmount)
+  if (b.paidAmount !== undefined) {
+    data.paidAmount = Number(b.paidAmount)
+    const total = Number(order.totalPrice) || 0
+    if (!Number.isFinite(data.paidAmount) || data.paidAmount < 0 || (total > 0 && data.paidAmount > total)) errors.push('paidAmount harus 0 sampai total pesanan')
+    else data.paidAmount = Math.round(data.paidAmount)
   }
-  if(b.adminNote!==undefined) data.adminNote=String(b.adminNote||'').trim().slice(0,1000)
-  if(!Object.keys(data).length&&!errors.length) errors.push('tidak ada perubahan')
+  if (b.adminNote !== undefined) data.adminNote = String(b.adminNote || '').trim().slice(0, 1000)
+  if (!Object.keys(data).length && !errors.length) errors.push('tidak ada perubahan')
   // Sinkronisasi wajar status <-> pembayaran bila admin hanya mengubah satu sisi.
-  const total=Number(order.totalPrice)||0, dp=Number(order.dpAmount)||0
-  if(data.status==='dp_paid'&&data.paymentStatus===undefined) data.paymentStatus='dp_paid'
-  if(data.status==='paid'&&data.paymentStatus===undefined) data.paymentStatus='paid'
-  if(data.status==='waiting_dp'&&data.paymentStatus===undefined) data.paymentStatus='unpaid'
-  if(data.paymentStatus==='paid'&&data.paidAmount===undefined&&total>0) data.paidAmount=total
-  if(data.paymentStatus==='dp_paid'&&data.paidAmount===undefined&&!(Number(order.paidAmount)>0)) data.paidAmount=dp
-  if(data.paymentStatus==='unpaid'&&data.paidAmount===undefined) data.paidAmount=0
-  return {data,errors}
+  const total = Number(order.totalPrice) || 0, dp = Number(order.dpAmount) || 0
+  if (data.status === 'dp_paid' && data.paymentStatus === undefined) data.paymentStatus = 'dp_paid'
+  if (data.status === 'paid' && data.paymentStatus === undefined) data.paymentStatus = 'paid'
+  if (data.status === 'waiting_dp' && data.paymentStatus === undefined) data.paymentStatus = 'unpaid'
+  if (data.paymentStatus === 'paid' && data.paidAmount === undefined && total > 0) data.paidAmount = total
+  if (data.paymentStatus === 'dp_paid' && data.paidAmount === undefined && !(Number(order.paidAmount) > 0)) data.paidAmount = dp
+  if (data.paymentStatus === 'unpaid' && data.paidAmount === undefined) data.paidAmount = 0
+  return { data, errors }
 }
-function orderMatchesSearch(order,q){
-  if(!q) return true
-  const hay=[order.bookingCode,order.customerName,order.customerPhone,
-    ...((order.items||[]).flatMap(i=>[i.title,i.slug]))].join(' ').toLowerCase()
+function orderMatchesSearch(order, q) {
+  if (!q) return true
+  const hay = [order.bookingCode, order.customerName, order.customerPhone,
+  ...((order.items || []).flatMap(i => [i.title, i.slug]))].join(' ').toLowerCase()
   return hay.includes(String(q).toLowerCase())
 }
-function filterOrders(orders,filters={}){
-  const {q='',status='',from='',to='',sort='newest'}=filters
-  const out=(orders||[]).filter(o=>{
-    if(status&&status!=='all'&&o.status!==status) return false
-    if(!orderMatchesSearch(o,q)) return false
-    const dep=dateStringOf(o.departureDate)
-    if(from&&(!dep||dep<from)) return false
-    if(to&&(!dep||dep>to)) return false
+function filterOrders(orders, filters = {}) {
+  const { q = '', status = '', from = '', to = '', sort = 'newest' } = filters
+  const out = (orders || []).filter(o => {
+    if (status && status !== 'all' && o.status !== status) return false
+    if (!orderMatchesSearch(o, q)) return false
+    const dep = dateStringOf(o.departureDate)
+    if (from && (!dep || dep < from)) return false
+    if (to && (!dep || dep > to)) return false
     return true
   })
-  const time=v=>{const t=new Date(v||0).getTime();return Number.isNaN(t)?0:t}
-  if(sort==='departure') out.sort((a,b)=>(dateStringOf(a.departureDate)||'9999').localeCompare(dateStringOf(b.departureDate)||'9999')||time(b.createdAt)-time(a.createdAt))
-  else out.sort((a,b)=>time(b.createdAt)-time(a.createdAt))
+  const time = v => { const t = new Date(v || 0).getTime(); return Number.isNaN(t) ? 0 : t }
+  if (sort === 'departure') out.sort((a, b) => (dateStringOf(a.departureDate) || '9999').localeCompare(dateStringOf(b.departureDate) || '9999') || time(b.createdAt) - time(a.createdAt))
+  else out.sort((a, b) => time(b.createdAt) - time(a.createdAt))
   return out
 }
-function parseOrderFilters(query={}){
-  const errors=[]; const filters={
-    q:String(query.q||'').slice(0,100).trim(),
-    status:String(query.status||'all').trim().toLowerCase(),
-    from:String(query.from||'').trim(), to:String(query.to||'').trim(),
-    sort:String(query.sort||'newest').trim().toLowerCase(),
+function parseOrderFilters(query = {}) {
+  const errors = []; const filters = {
+    q: String(query.q || '').slice(0, 100).trim(),
+    status: String(query.status || 'all').trim().toLowerCase(),
+    from: String(query.from || '').trim(), to: String(query.to || '').trim(),
+    sort: String(query.sort || 'newest').trim().toLowerCase(),
   }
-  if(filters.status!=='all'&&!ORDER_STATUSES.includes(filters.status)) errors.push('status tidak valid')
-  if(filters.from&&!isDateString(filters.from)) errors.push('from harus YYYY-MM-DD')
-  if(filters.to&&!isDateString(filters.to)) errors.push('to harus YYYY-MM-DD')
-  if(filters.from&&filters.to&&filters.from>filters.to) errors.push('rentang tanggal tidak valid')
-  if(!['newest','departure'].includes(filters.sort)) errors.push('sort tidak valid')
-  return {filters,errors}
+  if (filters.status !== 'all' && !ORDER_STATUSES.includes(filters.status)) errors.push('status tidak valid')
+  if (filters.from && !isDateString(filters.from)) errors.push('from harus YYYY-MM-DD')
+  if (filters.to && !isDateString(filters.to)) errors.push('to harus YYYY-MM-DD')
+  if (filters.from && filters.to && filters.from > filters.to) errors.push('rentang tanggal tidak valid')
+  if (!['newest', 'departure'].includes(filters.sort)) errors.push('sort tidak valid')
+  return { filters, errors }
 }
 // CSV: kutip selalu, gandakan kutip, dan netralkan formula injection (=,+,-,@,tab,CR di awal).
-function csvCell(value){
-  let s=value===null||value===undefined?'':String(value)
-  if(/^[=+\-@\t\r]/.test(s)) s="'"+s
-  return '"'+s.replace(/"/g,'""')+'"'
+function csvCell(value) {
+  let s = value === null || value === undefined ? '' : String(value)
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s
+  return '"' + s.replace(/"/g, '""') + '"'
 }
-function buildOrdersCsv(orders){
-  const head=['Kode Booking','Dibuat','Nama','WhatsApp','Kota','Titik Jemput','Tanggal Berangkat','Peserta','Paket','Total','DP','Sudah Dibayar','Status','Pembayaran','Catatan Pelanggan','Catatan Admin']
-  const rows=(orders||[]).map(o=>[
-    o.bookingCode||'',o.createdAt?new Date(o.createdAt).toISOString():'',o.customerName||'',o.customerPhone||'',
-    o.customerCity||'',o.pickupPoint||'',dateStringOf(o.departureDate),o.pax||'',
-    (o.items||[]).map(i=>`${i.title||i.slug||''} x${i.quantity||1}`).join('; '),
-    Number(o.totalPrice)||0,Number(o.dpAmount)||0,effectivePaidAmount(o),
-    ORDER_STATUS_LABELS[o.status]||o.status||'',
-    PAYMENT_STATUS_LABELS[o.paymentStatus]||o.paymentStatus||'',o.note||'',o.adminNote||'',
+function buildOrdersCsv(orders) {
+  const head = ['Kode Booking', 'Dibuat', 'Nama', 'WhatsApp', 'Kota', 'Titik Jemput', 'Tanggal Berangkat', 'Peserta', 'Paket', 'Total', 'DP', 'Sudah Dibayar', 'Status', 'Pembayaran', 'Catatan Pelanggan', 'Catatan Admin']
+  const rows = (orders || []).map(o => [
+    o.bookingCode || '', o.createdAt ? new Date(o.createdAt).toISOString() : '', o.customerName || '', o.customerPhone || '',
+    o.customerCity || '', o.pickupPoint || '', dateStringOf(o.departureDate), o.pax || '',
+    (o.items || []).map(i => `${i.title || i.slug || ''} x${i.quantity || 1}`).join('; '),
+    Number(o.totalPrice) || 0, Number(o.dpAmount) || 0, effectivePaidAmount(o),
+    ORDER_STATUS_LABELS[o.status] || o.status || '',
+    PAYMENT_STATUS_LABELS[o.paymentStatus] || o.paymentStatus || '', o.note || '', o.adminNote || '',
   ])
-  return '\uFEFF'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n'
+  return '\uFEFF' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
-function computeAdminStats({orders=[],departures=[],pendingReviews=0,now=new Date()}={}){
-  const today=jakartaDateKey(now), month=today.slice(0,7), in7=addDaysKey(today,7)
-  const active=(orders||[]).filter(o=>o&&o.status!=='cancelled')
-  const ordersToday=(orders||[]).filter(o=>jakartaDateKey(o.createdAt)===today).length
-  const revenueThisMonth=active.filter(o=>jakartaDateKey(o.createdAt).startsWith(month))
-    .reduce((s,o)=>s+effectivePaidAmount(o),0)
-  const upcoming=(departures||[]).filter(d=>d&&d.date>=today&&d.date<=in7)
-    .sort((a,b)=>String(a.date).localeCompare(String(b.date)))
-  const trend=[]
-  for(let i=29;i>=0;i--){
-    const date=addDaysKey(today,-i)
-    const day=(orders||[]).filter(o=>jakartaDateKey(o.createdAt)===date)
-    trend.push({date,count:day.length,revenue:day.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+effectivePaidAmount(o),0)})
+function computeAdminStats({ orders = [], departures = [], pendingReviews = 0, now = new Date() } = {}) {
+  const today = jakartaDateKey(now), month = today.slice(0, 7), in7 = addDaysKey(today, 7)
+  const active = (orders || []).filter(o => o && o.status !== 'cancelled')
+  const ordersToday = (orders || []).filter(o => jakartaDateKey(o.createdAt) === today).length
+  const revenueThisMonth = active.filter(o => jakartaDateKey(o.createdAt).startsWith(month))
+    .reduce((s, o) => s + effectivePaidAmount(o), 0)
+  const upcoming = (departures || []).filter(d => d && d.date >= today && d.date <= in7)
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+  const trend = []
+  for (let i = 29; i >= 0; i--) {
+    const date = addDaysKey(today, -i)
+    const day = (orders || []).filter(o => jakartaDateKey(o.createdAt) === date)
+    trend.push({ date, count: day.length, revenue: day.filter(o => o.status !== 'cancelled').reduce((s, o) => s + effectivePaidAmount(o), 0) })
   }
-  const byPkg=new Map()
-  for(const o of active) for(const item of o.items||[]){
-    const key=item.slug||item.title||'lainnya'
-    const cur=byPkg.get(key)||{slug:item.slug||'',title:item.title||key,orders:0,pax:0,revenue:0}
-    cur.orders+=1; cur.pax+=Number(item.quantity)||0; cur.revenue+=Number(item.subtotal)||0
-    byPkg.set(key,cur)
+  const byPkg = new Map()
+  for (const o of active) for (const item of o.items || []) {
+    const key = item.slug || item.title || 'lainnya'
+    const cur = byPkg.get(key) || { slug: item.slug || '', title: item.title || key, orders: 0, pax: 0, revenue: 0 }
+    cur.orders += 1; cur.pax += Number(item.quantity) || 0; cur.revenue += Number(item.subtotal) || 0
+    byPkg.set(key, cur)
   }
-  const topPackages=[...byPkg.values()].sort((a,b)=>b.pax-a.pax||b.orders-a.orders||b.revenue-a.revenue).slice(0,5)
+  const topPackages = [...byPkg.values()].sort((a, b) => b.pax - a.pax || b.orders - a.orders || b.revenue - a.revenue).slice(0, 5)
   return {
-    ordersToday,departuresNext7Days:upcoming.length,upcomingDepartures:upcoming.slice(0,10),
-    revenueThisMonth,pendingReviews:Number(pendingReviews)||0,trend30Days:trend,topPackages,
-    pendingOrders:(orders||[]).filter(o=>o.status==='pending').length,
-    confirmedOrders:(orders||[]).filter(o=>o.status==='confirmed').length,
-    totalOrders:(orders||[]).length,
-    totalRevenue:active.reduce((s,o)=>s+effectivePaidAmount(o),0),
+    ordersToday, departuresNext7Days: upcoming.length, upcomingDepartures: upcoming.slice(0, 10),
+    revenueThisMonth, pendingReviews: Number(pendingReviews) || 0, trend30Days: trend, topPackages,
+    pendingOrders: (orders || []).filter(o => o.status === 'pending').length,
+    confirmedOrders: (orders || []).filter(o => o.status === 'confirmed').length,
+    totalOrders: (orders || []).length,
+    totalRevenue: active.reduce((s, o) => s + effectivePaidAmount(o), 0),
   }
 }
-function buildOrderWebhookPayload(order){
+function buildOrderWebhookPayload(order) {
   return {
-    event:'order.created',bookingCode:order.bookingCode||'',
-    customerName:order.customerName||'',customerPhone:order.customerPhone||'',
-    departureDate:dateStringOf(order.departureDate),pax:Number(order.pax)||0,
-    totalPrice:Number(order.totalPrice)||0,dpAmount:Number(order.dpAmount)||0,
-    status:order.status||'pending',
-    items:(order.items||[]).map(i=>({slug:i.slug||'',title:i.title||'',quantity:Number(i.quantity)||0,subtotal:Number(i.subtotal)||0})),
-    createdAt:order.createdAt?new Date(order.createdAt).toISOString():new Date().toISOString(),
+    event: 'order.created', bookingCode: order.bookingCode || '',
+    customerName: order.customerName || '', customerPhone: order.customerPhone || '',
+    departureDate: dateStringOf(order.departureDate), pax: Number(order.pax) || 0,
+    totalPrice: Number(order.totalPrice) || 0, dpAmount: Number(order.dpAmount) || 0,
+    status: order.status || 'pending',
+    items: (order.items || []).map(i => ({ slug: i.slug || '', title: i.title || '', quantity: Number(i.quantity) || 0, subtotal: Number(i.subtotal) || 0 })),
+    createdAt: order.createdAt ? new Date(order.createdAt).toISOString() : new Date().toISOString(),
   }
 }
-function uniqueCopySlug(slug,existing){
-  const set=new Set(existing||[]); let candidate=`${slug}-copy`,n=2
-  while(set.has(candidate)){candidate=`${slug}-copy-${n}`;n++}
+function uniqueCopySlug(slug, existing) {
+  const set = new Set(existing || []); let candidate = `${slug}-copy`, n = 2
+  while (set.has(candidate)) { candidate = `${slug}-copy-${n}`; n++ }
   return candidate
 }
 

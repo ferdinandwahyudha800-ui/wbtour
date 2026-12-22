@@ -63,7 +63,9 @@ export function packageSeo(pkg, reviews = []) {
     `${pkg.title} ${pkg.days} hari ${pkg.nights} malam di ${pkg.city}. ` +
     `${(pkg.highlights || []).slice(0, 3).join(', ')}. Harga mulai Rp${Number(pkg.price || 0).toLocaleString('id-ID')} per orang, DP 30%.`
   const summary = reviewSummary(reviews)
-  const jsonLd = {
+
+  // TouristTrip schema
+  const touristTrip = {
     '@context': 'https://schema.org',
     '@type': 'TouristTrip',
     name: pkg.title,
@@ -83,19 +85,31 @@ export function packageSeo(pkg, reviews = []) {
     },
   }
   if (summary) {
-    jsonLd.aggregateRating = {
+    touristTrip.aggregateRating = {
       '@type': 'AggregateRating',
       ratingValue: summary.average,
       reviewCount: summary.count,
     }
   }
+
+  // BreadcrumbList schema
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Paket Wisata', item: absoluteUrl('/packages') },
+      { '@type': 'ListItem', position: 3, name: pkg.title, item: absoluteUrl(path) },
+    ],
+  }
+
   return buildSeo({
     title: pkg.seoTitle || `${pkg.title} – Paket Wisata ${pkg.city}`,
     description,
     path,
     image: pkg.thumbnailLarge || pkg.thumbnail || DEFAULT_OG_IMAGE,
     type: 'product',
-    jsonLd,
+    jsonLd: [touristTrip, breadcrumb],
   })
 }
 
@@ -184,10 +198,13 @@ export function applySeo(seo, doc = typeof document !== 'undefined' ? document :
   // JSON-LD terkelola: hapus yang lama (termasuk bawaan shell) lalu pasang baru.
   doc.head.querySelectorAll('script[type="application/ld+json"]').forEach(el => el.remove())
   if (seo.jsonLd) {
-    const script = doc.createElement('script')
-    script.setAttribute('type', 'application/ld+json')
-    script.setAttribute(MANAGED, '1')
-    script.textContent = JSON.stringify(seo.jsonLd)
-    doc.head.appendChild(script)
+    const schemas = Array.isArray(seo.jsonLd) ? seo.jsonLd : [seo.jsonLd]
+    for (const schema of schemas) {
+      const script = doc.createElement('script')
+      script.setAttribute('type', 'application/ld+json')
+      script.setAttribute(MANAGED, '1')
+      script.textContent = JSON.stringify(schema)
+      doc.head.appendChild(script)
+    }
   }
 }

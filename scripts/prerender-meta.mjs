@@ -98,9 +98,12 @@ export function renderShell(seo) {
   // Ganti JSON-LD bawaan shell dengan schema halaman ini.
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi, '')
   if (seo.jsonLd) {
-    const json = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')
-    html = html.replace('</head>',
-      `  <script type="application/ld+json">${json}</script>\n</head>`)
+    const schemas = Array.isArray(seo.jsonLd) ? seo.jsonLd : [seo.jsonLd]
+    for (const schema of schemas) {
+      const json = JSON.stringify(schema).replace(/</g, '\\u003c')
+      html = html.replace('</head>',
+        `  <script type="application/ld+json">${json}</script>\n</head>`)
+    }
   }
   return html
 }
@@ -122,6 +125,16 @@ const pages = [
     path: '/blog',
   })],
   ['/faq', faqSeo(FAQS, '/faq')],
+  ['/tentang-kami', buildSeo({
+    title: 'Tentang Kami – Wahyu Bandung Tour',
+    description: 'Wahyu Bandung Tour adalah travel agent terpercaya untuk paket wisata Bandung, Yogyakarta, Bali, Bromo, dan destinasi lain di Indonesia.',
+    path: '/tentang-kami',
+  })],
+  ['/kontak', buildSeo({
+    title: 'Kontak Kami',
+    description: 'Hubungi Wahyu Bandung Tour untuk konsultasi paket wisata. Jl. Lengkong Besar No. 79 Bandung, WhatsApp 082119702999.',
+    path: '/kontak',
+  })],
   ...Object.entries(LEGAL_PAGES).map(([slug, page]) => [
     `/${slug}`,
     buildSeo({ title: page.title, description: page.description, path: `/${slug}` }),
