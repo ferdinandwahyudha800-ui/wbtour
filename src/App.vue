@@ -33,6 +33,7 @@
     <nav class="hidden lg:flex items-center gap-5 text-sm font-medium transition-colors duration-300"
       :class="(!scrolled && isHomePage) ? 'text-white/90' : 'text-gray-500 dark:text-gray-300'"
     >
+      <RegionSelector />
       <a @click.prevent="goSection('home')"
         class="cursor-pointer transition-colors hover:opacity-100"
         :class="(!scrolled && isHomePage) ? 'hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'"
@@ -383,6 +384,7 @@ import { useWishlistStore } from './stores/wishlist.js'
 import { useLanguage } from './composables/useLanguage.js'
 import { useTheme } from './composables/useTheme.js'
 import LanguageSwitcher from './components/LanguageSwitcher.vue'
+import RegionSelector from './components/RegionSelector.vue'
 import { DESTINATIONS } from './utils/destinations.js'
 import { useToastStore } from './stores/toast.js'
 import { trackEvent } from './utils/analytics.js'
