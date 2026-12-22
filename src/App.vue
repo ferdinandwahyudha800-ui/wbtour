@@ -34,10 +34,10 @@
       :class="(!scrolled && isHomePage) ? 'text-white/90' : 'text-gray-500 dark:text-gray-300'"
     >
       <RegionSelector />
-      <a @click.prevent="goSection('home')"
-        class="cursor-pointer transition-colors hover:opacity-100"
+      <RouterLink to="/"
+        class="transition-colors hover:opacity-100"
         :class="(!scrolled && isHomePage) ? 'hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'"
-      >{{ t('nav.home') }}</a>
+      >{{ t('nav.home') }}</RouterLink>
       <RouterLink to="/packages"
         class="transition-colors"
         :class="(!scrolled && isHomePage) ? 'hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'"
@@ -90,14 +90,14 @@
         class="transition-colors"
         :class="(!scrolled && isHomePage) ? 'hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'"
       >{{ t('nav.blog') }}</RouterLink>
-      <a @click.prevent="goSection('about')"
-        class="cursor-pointer transition-colors"
+      <RouterLink to="/tentang-kami"
+        class="transition-colors"
         :class="(!scrolled && isHomePage) ? 'hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'"
-      >{{ t('nav.about') }}</a>
-      <a @click.prevent="goSection('contact')"
-        class="cursor-pointer transition-colors"
+      >{{ t('nav.about') }}</RouterLink>
+      <RouterLink to="/kontak"
+        class="transition-colors"
         :class="(!scrolled && isHomePage) ? 'hover:text-white' : 'hover:text-gray-900 dark:hover:text-white'"
-      >{{ t('nav.contact') }}</a>
+      >{{ t('nav.contact') }}</RouterLink>
     </nav>
 
     <!-- RIGHT ACTIONS -->
@@ -199,10 +199,10 @@
     <div v-if="mobileOpen" class="lg:hidden border-t border-gray-100/50 px-5 py-4 space-y-3"
       :class="(!scrolled && isHomePage) ? 'border-white/10' : 'border-gray-100 dark:border-slate-700'"
     >
-      <a @click.prevent="goSection('home'); mobileOpen=false"
-        class="block text-sm font-medium cursor-pointer transition-colors"
+      <RouterLink to="/" @click="mobileOpen=false"
+        class="block text-sm font-medium transition-colors"
         :class="(!scrolled && isHomePage) ? 'text-white/80 hover:text-white' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'"
-      >{{ t('nav.home') }}</a>
+      >{{ t('nav.home') }}</RouterLink>
       <RouterLink to="/packages" @click="mobileOpen=false"
         class="block text-sm font-medium transition-colors"
         :class="(!scrolled && isHomePage) ? 'text-white/80 hover:text-white' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'"
@@ -245,14 +245,14 @@
         :class="(!scrolled && isHomePage) ? 'text-white/80 hover:text-white' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'"
       >{{ t('nav.wishlist') }}<span v-if="wishlistCount > 0"> ({{ wishlistCount }})</span></RouterLink>
       <div class="pt-1"><LanguageSwitcher /></div>
-      <a @click.prevent="goSection('about'); mobileOpen=false"
-        class="block text-sm font-medium cursor-pointer transition-colors"
+      <RouterLink to="/tentang-kami" @click="mobileOpen=false"
+        class="block text-sm font-medium transition-colors"
         :class="(!scrolled && isHomePage) ? 'text-white/80 hover:text-white' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'"
-      >{{ t('nav.about') }}</a>
-      <a @click.prevent="goSection('contact'); mobileOpen=false"
-        class="block text-sm font-medium cursor-pointer transition-colors"
+      >{{ t('nav.about') }}</RouterLink>
+      <RouterLink to="/kontak" @click="mobileOpen=false"
+        class="block text-sm font-medium transition-colors"
         :class="(!scrolled && isHomePage) ? 'text-white/80 hover:text-white' : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white'"
-      >{{ t('nav.contact') }}</a>
+      >{{ t('nav.contact') }}</RouterLink>
     </div>
   </transition>
 
@@ -293,7 +293,7 @@
           <div>
             <h3 class="text-xs font-semibold tracking-widest uppercase text-gray-500 mb-4">{{ t('footer.navigation') }}</h3>
             <ul class="space-y-3 text-sm">
-              <li><a @click.prevent="goSection('home')" class="hover:text-white cursor-pointer transition-colors">{{ t('nav.home') }}</a></li>
+              <li><RouterLink to="/" class="hover:text-white transition-colors">{{ t('nav.home') }}</RouterLink></li>
               <li><RouterLink to="/packages" class="hover:text-white transition-colors">{{ t('footer.packages') }}</RouterLink></li>
               <li><RouterLink to="/planner" class="hover:text-white transition-colors">{{ t('footer.planner') }}</RouterLink></li>
               <li><RouterLink to="/wishlist" class="hover:text-white transition-colors">{{ t('footer.wishlist') }}</RouterLink></li>

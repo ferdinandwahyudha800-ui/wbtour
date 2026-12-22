@@ -9,6 +9,10 @@ const routes = [
   // PUBLIC
   { path: '/', name: 'home', component: HomeView, meta: { seo: { path: '/' } } },
   { path: '/packages', name: 'packages', component: () => import('../views/PackagesView.vue'), meta: { seo: { title: 'Semua Paket Wisata', description: 'Katalog paket wisata Bandung, Yogyakarta, Malang, Bali, Bromo, dan Labuan Bajo. Filter kota, durasi, budget, dan tipe trip.', path: '/packages' } } },
+
+  // Redirect slug lama yang typo ke slug baru
+  { path: '/packages/-bandunng-4d3n', redirect: '/packages/jakarta-bandung-4d3n' },
+
   { path: '/packages/:slug', name: 'package-detail', component: () => import('../views/PackageDetailView.vue') },
   { path: '/cart', name: 'cart', component: () => import('../views/CartView.vue'), meta: { seo: { title: 'Keranjang', path: '/cart', noindex: true } } },
   { path: '/booking', name: 'booking', component: () => import('../views/BookingView.vue'), meta: { seo: { title: 'Booking Paket Wisata', path: '/booking', noindex: true } } },
@@ -18,11 +22,18 @@ const routes = [
   { path: '/wishlist', name: 'wishlist', component: () => import('../views/WishlistView.vue'), meta: { seo: { title: 'Wishlist', path: '/wishlist', noindex: true } } },
   { path: '/bayar/:bookingCode', name: 'bayar', component: () => import('../views/BayarView.vue'), meta: { seo: { title: 'Pembayaran Booking', noindex: true } } },
   { path: '/blog', name: 'blog', component: () => import('../views/BlogView.vue'), meta: { seo: { title: 'Blog & Tips Wisata', description: 'Tips wisata, panduan destinasi, dan cerita perjalanan dari tim Wahyu Bandung Tour.', path: '/blog' } } },
-  { path: '/faq', name: 'faq', component: () => import('../views/FaqView.vue') },
-  { path: '/kebijakan-pembatalan', name: 'kebijakan-pembatalan', component: () => import('../views/LegalView.vue') },
-  { path: '/privasi', name: 'privasi', component: () => import('../views/LegalView.vue') },
-  { path: '/syarat-ketentuan', name: 'syarat-ketentuan', component: () => import('../views/LegalView.vue') },
+  { path: '/faq', name: 'faq', component: () => import('../views/FaqView.vue'), meta: { seo: { title: 'FAQ – Pertanyaan Umum Seputar Paket Wisata', description: 'Pertanyaan umum seputar booking, pembayaran, reschedule, dan layanan Wahyu Bandung Tour.', path: '/faq' } } },
+
+  // Legal pages - gunakan path tanpa trailing slash sebagai canonical
+  { path: '/kebijakan-pembatalan', name: 'kebijakan-pembatalan', component: () => import('../views/LegalView.vue'), meta: { seo: { title: 'Kebijakan Pembatalan & Refund', path: '/kebijakan-pembatalan' } } },
+  { path: '/privasi', name: 'privasi', component: () => import('../views/LegalView.vue'), meta: { seo: { title: 'Kebijakan Privasi', path: '/privasi' } } },
+  { path: '/syarat-ketentuan', name: 'syarat-ketentuan', component: () => import('../views/LegalView.vue'), meta: { seo: { title: 'Syarat & Ketentuan', path: '/syarat-ketentuan' } } },
+
   { path: '/blog/:slug', name: 'blog-detail', component: () => import('../views/BlogDetailView.vue') },
+
+  // Tentang Kami & Kontak pages
+  { path: '/tentang-kami', name: 'tentang-kami', component: () => import('../views/TentangView.vue'), meta: { seo: { title: 'Tentang Kami – Wahyu Bandung Tour', description: 'Wahyu Bandung Tour adalah travel agent terpercaya untuk paket wisata Bandung, Yogyakarta, Bali, Bromo, dan destinasi lain di Indonesia.', path: '/tentang-kami' } } },
+  { path: '/kontak', name: 'kontak', component: () => import('../views/KontakView.vue'), meta: { seo: { title: 'Kontak Kami', description: 'Hubungi Wahyu Bandung Tour untuk konsultasi paket wisata. Jl. Lengkong Besar No. 79 Bandung, WhatsApp 082119702999.', path: '/kontak' } } },
 
   // ADMIN
   { path: '/admin', name: 'admin-login', component: () => import('../views/admin/AdminLogin.vue') },
