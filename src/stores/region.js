@@ -41,7 +41,7 @@ export const useRegionStore = defineStore('region', () => {
   function formatPrice(idrAmount) {
     const amount = convertPrice(idrAmount)
     const symbol = currentRegion.value.symbol
-    
+
     if (selectedRegion.value === 'ID') {
       // Format IDR: Rp4.200.000
       return `${symbol}${amount.toLocaleString('id-ID')}`
@@ -51,6 +51,14 @@ export const useRegionStore = defineStore('region', () => {
     }
   }
 
+  // Format both currencies for admin (always shows IDR + MYR)
+  function formatDualPrice(idrAmount) {
+    const idrFormatted = `Rp${idrAmount.toLocaleString('id-ID')}`
+    const myrAmount = Math.round(idrAmount / EXCHANGE_RATE)
+    const myrFormatted = `RM${myrAmount.toLocaleString('en-MY')}`
+    return `${idrFormatted} / ${myrFormatted}`
+  }
+
   return {
     selectedRegion,
     currentRegion,
@@ -58,6 +66,7 @@ export const useRegionStore = defineStore('region', () => {
     setRegion,
     convertPrice,
     formatPrice,
+    formatDualPrice,
     REGIONS
   }
 })

@@ -45,10 +45,11 @@
           </select>
         </label>
         <button type="button" class="min-h-[44px] text-sm font-medium text-zinc-400 hover:text-white" @click="resetFilters">Reset filter</button>
-        <p class="ml-auto text-sm text-zinc-400" aria-live="polite">
+        <p class="ml-auto text-sm text-zinc-400" aria-live="polite" title="Total pesanan (IDR / MYR)">
           <strong class="text-white">{{ filteredOrders.length }}</strong> pesanan ·
           total <strong class="text-emerald-400">{{ regionStore.formatPrice(summary.total) }}</strong> ·
           terbayar <strong class="text-sky-400">{{ regionStore.formatPrice(summary.paid) }}</strong>
+          <div class="text-[10px] text-zinc-600 mt-0.5">{{ regionStore.formatDualPrice(summary.total) }}</div>
         </p>
       </div>
     </section>

@@ -85,7 +85,10 @@
               <div class="truncate text-sm font-medium text-zinc-100">{{ pkg.title }}</div>
               <div class="text-xs text-zinc-500">{{ pkg.orders }} pesanan · {{ pkg.pax }} peserta</div>
             </div>
-            <span class="shrink-0 text-sm font-semibold text-emerald-400">{{ regionStore.formatPrice(pkg.revenue) }}</span>
+            <span class="shrink-0 text-right">
+              <div class="text-sm font-semibold text-emerald-400">{{ regionStore.formatPrice(pkg.revenue) }}</div>
+              <div class="text-[10px] text-zinc-600">{{ regionStore.formatDualPrice(pkg.revenue) }}</div>
+            </span>
           </li>
         </ol>
       </section>
@@ -145,7 +148,7 @@ const trendMax = computed(() => Math.max(1, ...(stats.value?.trend30Days || []).
 const statCards = computed(() => stats.value ? [
   { label: 'Pesanan Hari Ini', value: stats.value.ordersToday, color: 'text-white', sub: `${stats.value.pendingOrders} menunggu tindak lanjut`, to: '/admin/panel/orders' },
   { label: 'Berangkat 7 Hari', value: stats.value.departuresNext7Days, color: 'text-sky-400', sub: 'jadwal keberangkatan', to: '/admin/panel/packages' },
-  { label: 'Pendapatan Bulan Ini', value: regionStore.formatPrice(stats.value.revenueThisMonth), color: 'text-emerald-400', sub: 'dari pembayaran tercatat', to: '/admin/panel/orders' },
+  { label: 'Pendapatan Bulan Ini', value: regionStore.formatPrice(stats.value.revenueThisMonth), color: 'text-emerald-400', sub: regionStore.formatDualPrice(stats.value.revenueThisMonth), to: '/admin/panel/orders' },
   { label: 'Review Menunggu', value: stats.value.pendingReviews, color: stats.value.pendingReviews ? 'text-amber-400' : 'text-white', sub: 'perlu moderasi', to: '/admin/panel/reviews' },
 ] : [])
 

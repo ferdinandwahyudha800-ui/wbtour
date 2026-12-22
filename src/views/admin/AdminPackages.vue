@@ -64,7 +64,10 @@
             </td>
             <td class="px-6 py-4 text-zinc-400 text-sm">{{ pkg.city }}</td>
             <td class="px-6 py-4 text-zinc-400 text-sm">{{ pkg.days }}H {{ pkg.nights }}M</td>
-            <td class="px-6 py-4 text-emerald-400 font-semibold text-sm">{{ regionStore.formatPrice(pkg.price) }}</td>
+            <td class="px-6 py-4 text-emerald-400 text-xs" title="Harga dasar (IDR / MYR)">
+              <div class="font-semibold">{{ regionStore.formatPrice(pkg.price) }}</div>
+              <div class="text-zinc-600 mt-0.5">{{ regionStore.formatDualPrice(pkg.price) }}</div>
+            </td>
             <td class="px-6 py-4 text-right">
               <div class="flex items-center justify-end gap-1.5">
                 <button @click="exportPDF(pkg)" class="px-3 py-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/15 rounded-lg transition-colors" title="Export PDF Itinerary">
