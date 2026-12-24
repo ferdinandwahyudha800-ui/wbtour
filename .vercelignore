@@ -1,0 +1,23 @@
+# Vercel ignore - file yang tidak perlu di-upload saat deploy
+.env
+.env.*
+node_modules
+.git
+.gitignore
+
+# Build artifacts lokal
+dist
+
+# Netlify config (cadangan)
+.netlify
+
+# Test files
+src/backend/test
+
+# Scripts lokal
+scripts/seed-*.js
+scripts/check-*.js
+scripts/delete-*.js
+scripts/fix-*.js
+src/backend/seed-*.js
+src/backend/check-*.js
